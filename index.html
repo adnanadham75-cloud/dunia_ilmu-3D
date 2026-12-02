@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dunia Ilmu | Permainan Pembelajaran BM Tingkatan 3</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%2780%27 font-size=%2780%27>🧭</text></svg>">
+<style>
+:root{--bg:#9ad7ff;--card:#fff;--tx:#1f2328;--mut:#6b7280;--ac:#2563eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#22262d;--tx:#eceff4;--mut:#9aa3b2;--ac:#60a5fa}}
+:root[data-theme="dark"]{--card:#22262d;--tx:#eceff4;--mut:#9aa3b2;--ac:#60a5fa}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:none;user-select:none}
+#g{position:relative;width:100%;height:100%}
+canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;top:8px;left:88px;right:8px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.chip{background:var(--card);padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#joy{position:absolute;left:18px;bottom:24px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.6)}
+#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:var(--ac);opacity:.9}
+#hint{position:absolute;top:84px;left:10px;font-size:12px;color:#fff;text-shadow:0 1px 3px #000;max-width:70%}
+.ab{position:absolute;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:rgba(37,99,235,.85);color:#fff;font-size:26px;touch-action:none;padding:0}
+#ba{right:20px;bottom:100px}#bk{right:20px;bottom:30px}#bj{right:90px;bottom:30px}#bd{right:90px;bottom:100px}#bg{right:160px;bottom:30px}
+#dm{position:absolute;right:160px;bottom:100px;display:none;flex-direction:column;gap:6px}#dm .chip{border:0;color:var(--tx);font-family:inherit}
+#ov{position:absolute;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#box{background:var(--card);border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;touch-action:pan-y}
+#zn{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+#q{font-size:17px;white-space:pre-wrap;font-weight:700;margin:8px 0 14px}
+.o{display:block;width:100%;margin:0 0 8px;padding:12px;font-size:16px;border-radius:10px;border:2px solid var(--mut);background:transparent;color:var(--tx);text-align:left}
+.o.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.o.no{background:#dc2626;border-color:#dc2626;color:#fff}
+.o.sel{border-color:var(--ac);background:rgba(37,99,235,.2)}
+#x{background:none;border:0;color:var(--mut);font-size:14px;padding:6px 0;margin-top:4px}
+#fb{min-height:20px;font-size:14px;font-weight:600;margin-bottom:4px}
+#cu{position:absolute;left:0;right:0;bottom:0;display:none;pointer-events:none}
+#cbox{pointer-events:auto;background:var(--card);border-radius:16px 16px 0 0;padding:10px 14px 14px;max-height:44vh;overflow-y:auto;touch-action:pan-y}
+.cl{font-size:12px;font-weight:700;color:var(--mut);margin:8px 0 4px}
+.rw{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid transparent;outline:1px solid var(--mut);padding:0}
+.sw.on{border-color:var(--ac)}
+.ch{padding:7px 11px;border-radius:999px;border:2px solid var(--mut);background:transparent;color:var(--tx);font-size:14px}
+.ch.on{border-color:var(--ac);background:var(--ac);color:#fff}
+#pf{position:absolute;top:8px;right:8px;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:var(--card);font-size:24px;padding:0;z-index:6;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+#pp{position:absolute;top:60px;right:8px;display:none;flex-direction:column;align-items:flex-start;gap:6px;background:var(--card);border-radius:14px;padding:10px 12px;z-index:6;max-width:80vw;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#pp .chip{box-shadow:none;background:transparent;padding:3px 0;font-size:14px;border-radius:0}
+#hud{right:62px!important}
+#wb{position:absolute;top:16%;left:50%;transform:translateX(-50%);text-align:center;color:#fff;text-shadow:0 2px 8px #000;opacity:0;transition:opacity .8s;pointer-events:none;z-index:7;width:90%}
+#w1{font-size:22px;font-weight:800}#w2{font-size:14px;margin-top:2px}
+#nm{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+#nb{background:var(--card);border-radius:16px;padding:18px;width:100%;max-width:420px}
+#nb input{width:100%;padding:12px;font-size:17px;border-radius:10px;border:2px solid var(--mut);background:transparent;color:var(--tx);margin-bottom:10px;user-select:text;-webkit-user-select:text}
+#nb button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:16px;font-weight:700}
+#mm{position:absolute;top:8px;left:8px;width:72px;height:72px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4);z-index:5}
+#mm.big{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min(90vw,70vh,520px);height:min(90vw,70vh,520px);z-index:20}
+#cd{width:100%;margin-top:12px;padding:11px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:16px;font-weight:700}
+#cb,#mu,#rp,#rs{pointer-events:auto;border:0;color:var(--tx);font-family:inherit}
+#cv{position:fixed;inset:0;z-index:100;overflow:auto;background:#4f9fe8;color:#1f2328;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .5s;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);touch-action:pan-y}
+#cv.hide{opacity:0;pointer-events:none}
+#cv svg{position:fixed;inset:0;width:100%;height:100%}
+#cvc{position:relative;max-width:520px;margin:0 auto;padding:7vh 16px 30px}
+#cvc h1{font-size:clamp(44px,13vw,68px);margin:0;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.35);line-height:1}
+.cvk{font-size:13px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4);letter-spacing:.06em}
+.cvs{color:#fff;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.4);margin:8px 0 22px}
+.cvb{display:block;width:100%;margin:10px 0;padding:14px;border-radius:14px;border:0;font-size:18px;font-weight:800;font-family:inherit}
+#cvp{background:#f59e0b;color:#1f2328;box-shadow:0 4px 0 #b45309}
+.cvg{background:rgba(255,255,255,.92);color:#1f2328;font-size:15px}
+.cvx{display:none;background:rgba(255,255,255,.95);border-radius:14px;padding:12px 16px;font-size:14px;margin:6px 0}
+.cvx ul{margin:6px 0;padding-left:18px}
+.cvf{font-size:12px;color:#fff;background:rgba(0,0,0,.4);padding:6px 10px;border-radius:8px;margin-top:12px;display:inline-block}
+</style>
+</head>
+<body>
+<div id="cv"><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8fe0"/><stop offset=".6" stop-color="#cfe8ff"/></linearGradient></defs><rect width="400" height="600" fill="url(#sk)"/><circle cx="330" cy="70" r="34" fill="#ffd93d"/><g fill="#fff" opacity=".9"><ellipse cx="70" cy="330" rx="40" ry="14"/><ellipse cx="100" cy="320" rx="28" ry="12"/><ellipse cx="300" cy="300" rx="34" ry="11"/></g><polygon points="290,360 306,385 290,410 274,385" fill="#e53935"/><path d="M290 410 Q280 430 294 445 T286 470" stroke="#e53935" fill="none" stroke-width="2"/><path d="M0 440 Q110 380 220 435 T400 410 V600 H0Z" fill="#8fcf8f"/><path d="M0 500 Q140 440 280 495 T400 480 V600 H0Z" fill="#5fb35a"/><g><rect x="40" y="455" width="46" height="34" fill="#f6efe0"/><polygon points="34,455 63,432 92,455" fill="#e53935"/><rect x="58" y="468" width="10" height="21" fill="#6b4423"/></g><g><rect x="130" y="470" width="40" height="30" fill="#f6efe0"/><polygon points="124,470 150,448 176,470" fill="#2d6cdf"/></g><g><rect x="300" y="460" width="44" height="32" fill="#f6efe0"/><polygon points="294,460 322,438 350,460" fill="#fb8c00"/></g><g fill="#2f8f46"><circle cx="20" cy="490" r="16"/><circle cx="215" cy="485" r="14"/><circle cx="375" cy="482" r="15"/></g><path d="M200 600 Q190 545 215 505" stroke="#d9c28a" stroke-width="18" fill="none" stroke-linecap="round"/></svg>
+<div id="cvc"><div class="cvk">BAHASA MELAYU TINGKATAN 3 · TEMA 9</div><h1>Dunia Ilmu</h1><div class="cvs">Permainan 3D pembelajaran: Permainan Tradisional Warisan Kita</div>
+<button class="cvb" id="cvp" onclick="cvGo()">▶ Mula bermain</button>
+<button class="cvb cvg" onclick="cvT('cv1')">Cara bermain</button><div class="cvx" id="cv1"><ul><li>Masukkan nama dan pilih kumpulan.</li><li>Gerakkan watak dengan joystick (telefon) atau W A S D (komputer).</li><li>Dekati NPC bertanda ! untuk menjawab soalan.</li><li>Jawab semua NPC supaya bos kampung muncul. Bos akan lari, jadi kejar dia.</li><li>Butang beg 🎒 ada nota dan cara bermain.</li></ul></div>
+<button class="cvb cvg" onclick="cvT('cv2')">Tentang</button><div class="cvx" id="cv2">Pembelajaran berasaskan permainan untuk Mendengar dan Bertutur serta Tatabahasa (SP 1.6.1 dan 5.4.1). Isu perbincangan: “Permainan tradisional sudah ketinggalan zaman, maka remaja patut bermain permainan digital sahaja.” Rujukan: Buku Teks BM Tingkatan 3, Tema 9, ms 106-107.</div>
+<div class="cvf">Perlukan internet dan pelayar moden (Chrome, Edge atau Safari). Dibina dengan bantuan Claude (AI).</div></div>
+<script>function cvGo(){var e=document.getElementById('cv');e.className='hide';setTimeout(function(){e.style.display='none'},600)}function cvT(i){var e=document.getElementById(i);e.style.display=e.style.display==='block'?'none':'block'}</script></div>
+<div id="g">
+<div id="cw" style="position:absolute;inset:0"></div>
+<div id="hud"><span class="chip" id="lv">Lv 1</span></div><button id="pf">🗣️</button><div id="pp"><span class="chip" id="xp">⭐ 0 XP</span><span class="chip" id="pg">0/48</span><span class="chip" id="zone">Peribahasa</span><button class="chip" id="cb">👕 Gaya</button><span class="chip" id="hp"></span><button class="chip" id="rp">📊 Laporan topik</button><button class="chip" id="rs">🗑️ Set semula</button><button class="chip" id="mu">🔊</button></div>
+<div id="joy"><div id="knob"></div></div>
+<button class="ab" id="ba">👊</button><button class="ab" id="bk">🦵</button><button class="ab" id="bd">💃</button><canvas id="mm" width="450" height="450"></canvas><button class="ab" id="bg">🎒</button><div id="dm"><button class="chip" data-d="zapin">💃 Zapin</button><button class="chip" data-d="break">🌀 Break dance</button><button class="chip" data-d="gangnam">🐴 Gangnam Style</button><button class="chip" data-d="raver">🎧 Raver</button></div><button class="ab" id="bj">⬆️</button>
+<div id="hint">Ikut jalan ke kampung lain, 🧭 tunjuk arah. Dekati NPC untuk jawab. 👊/🦵: 1x kanan, 2x kiri, tahan = skill.</div>
+<div id="cu"><div id="cbox"><div id="cl"></div><button id="cd">Siap</button></div></div>
+<div id="wb"><div id="w1"></div><div id="w2"></div></div>
+<div id="nm"><div id="nb"><div id="zn2" style="font-size:12px;font-weight:700;color:var(--mut)">DUNIA ILMU</div><div style="font-size:19px;font-weight:700;margin:6px 0 12px">Siapa nama kau?</div><input id="ni" maxlength="12" placeholder="Masukkan nama"><select id="gs" style="width:100%;padding:12px;font-size:17px;border-radius:10px;border:2px solid var(--mut);background:var(--card);color:var(--tx);margin-bottom:10px"><option value="-1">Tiada kumpulan (bebas)</option><option value="0">Kumpulan 1: Budaya</option><option value="1">Kumpulan 2: Sosial</option><option value="2">Kumpulan 3: Ekonomi</option><option value="3">Kumpulan 4: Minda dan masa senggang</option><option value="4">Kumpulan 5: Pemeliharaan</option><option value="5">Kumpulan 6: Moden dan relevan</option></select><button id="go">Mula</button></div></div>
+<div id="ov"><div id="box"><div id="zn"></div><div id="q"></div><div id="opts"></div><div id="fb"></div><button id="x">Tutup</button></div></div>
+</div>
+<div id="er" style="position:fixed;left:8px;right:8px;top:8px;z-index:200;background:#fee2e2;color:#7f1d1d;padding:10px;border-radius:8px;font:14px system-ui,sans-serif;display:none"></div>
+<script>function showErr(m){var e=document.getElementById('er');e.style.display='block';e.textContent=m}window.onerror=function(m,s,l){showErr('Ralat: '+m+' (baris '+l+')')};window.addEventListener('load',function(){if(typeof THREE==='undefined')showErr('Pustaka 3D tidak dapat dimuatkan. Semak sambungan internet atau cuba rangkaian lain.')})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const Z=[
+{n:"Peribahasa",c:0xfde68a,k:"#d97706",q:[
+["“Bagai aur dengan tebing” bermaksud?",["Saling bantu-membantu","Sering bergaduh","Hidup bersendirian","Suka berfoya-foya"],0],
+["“Seperti ketam mengajar anaknya berjalan lurus” bermaksud?",["Mengajar dengan sabar","Menasihati orang lain tetapi diri sendiri tidak berbuat demikian","Anak yang cepat belajar","Ibu bapa yang tegas"],1],
+["“Harapkan pagar, pagar makan padi” bermaksud?",["Pagar yang kukuh","Petani yang rajin","Orang yang diharap menjaga tetapi merosakkan","Hasil padi yang banyak"],2],
+["“Melentur buluh biarlah dari rebungnya” bermaksud?",["Mendidik anak sejak kecil","Menanam buluh","Memotong rebung","Membuat kraf tangan"],0],
+["“Bulat air kerana pembetung, bulat manusia kerana …”?",["usaha","muafakat","wang","kuasa"],1]]},
+{n:"Simpulan Bahasa",c:0xbfdbfe,k:"#2563eb",q:[
+["“Kaki bangku” bermaksud?",["Tukang kayu","Orang yang tidak pandai bersukan","Orang yang suka duduk","Pelari pantas"],1],
+["“Cuci mata” bermaksud?",["Membasuh muka","Menangis","Melihat-lihat tempat atau barang yang menarik","Berehat sebentar"],2],
+["“Lintah darat” bermaksud?",["Pemberi pinjaman berfaedah tinggi","Pemburu haiwan","Doktor haiwan","Petani sawah"],0],
+["“Berat tulang” bermaksud?",["Sihat","Malas","Rajin","Kuat"],1],
+["“Buah tangan” bermaksud?",["Jari tangan","Hasil kebun","Cenderamata","Upah kerja"],2]]},
+{n:"Gaya Bahasa",c:0xfbcfe8,k:"#db2777",q:[
+["“Angin berbisik di telinga malam.” Gaya bahasa apakah ini?",["Hiperbola","Personifikasi","Simile","Metafora"],1],
+["“Suaranya bergema memecah langit.” Gaya bahasa apakah ini?",["Simile","Repetisi","Hiperbola","Personifikasi"],2],
+["“Ali bagai pahlawan di medan perang.” Gaya bahasa apakah ini?",["Simile","Metafora","Hiperbola","Paradoks"],0],
+["“Dialah bintang sekolah kami.” Gaya bahasa apakah ini?",["Simile","Personifikasi","Hiperbola","Metafora"],3],
+["Ulangan perkataan atau frasa untuk penegasan ialah gaya bahasa?",["Repetisi","Metafora","Simile","Litotes"],0]]},
+{n:"Tatabahasa",c:0xddd6fe,k:"#7c3aed",q:[
+["Dalam ayat “Ibu pergi ke pasar”, “ke” ialah kata …",["hubung","sendi nama","adjektif","kerja"],1],
+["Imbuhan meN- + “sapu” = ?",["mensapu","memapu","menyapu","mengsapu"],2],
+["“Dia ingin menang, ___ tidak berlatih.” Pilih kata hubung yang tepat.",["dan","kerana","maka","tetapi"],3],
+["peN- + “ajar” = ?",["pengajar","penajar","pemajar","pelajar"],0],
+["Ejaan yang betul ialah?",["jadwal","jedual","jadual","jaduwal"],2]]},
+{n:"Kosa Kata",c:0xbbf7d0,k:"#16a34a",q:[
+["Sinonim bagi “gembira” ialah?",["Sedih","Riang","Marah","Penat"],1],
+["Antonim bagi “luas” ialah?",["Sempit","Panjang","Lebar","Besar"],0],
+["Sinonim bagi “pandai” ialah?",["Bodoh","Lambat","Lemah","Cerdik"],3],
+["Antonim bagi “jujur” ialah?",["Ikhlas","Amanah","Curang","Setia"],2],
+["“Bonda” bermaksud?",["Ayah","Adik","Ibu","Nenek"],2]]},
+{n:"Sastera",c:0xfed7aa,k:"#ea580c",q:[
+["Rima akhir lazim pantun empat kerat ialah?",["a-b-a-b","a-a-b-b","a-b-b-a","a-b-c-d"],0],
+["Dua baris pertama dalam pantun dikenali sebagai?",["Maksud","Pembayang","Tema","Persoalan"],1],
+["Puisi tradisional empat baris serangkap dengan rima a-a-a-a ialah?",["Pantun","Gurindam","Syair","Seloka"],2],
+["Gurindam biasanya terdiri daripada?",["Empat baris serangkap","Dua baris serangkap","Enam baris serangkap","Satu baris"],1],
+["Puisi moden yang bebas daripada ikatan ialah?",["Talibun","Syair","Teromba","Sajak"],3]]},
+{n:"Ayat",c:0xfecaca,k:"#dc2626",q:[
+["Dalam “Ali menendang bola”, subjek ialah?",["menendang","bola","Ali","menendang bola"],2],
+["Ayat pasif bagi “Ibu memasak nasi” ialah?",["Nasi dimasak oleh ibu.","Ibu dimasak nasi.","Nasi memasak ibu.","Ibu nasi dimasak."],0],
+["“Siapakah yang datang tadi?” ialah ayat?",["Perintah","Seruan","Tanya","Penyata"],2],
+["“Alangkah indahnya pemandangan ini!” ialah ayat?",["Tanya","Seruan","Perintah","Penyata"],1],
+["“Tutup pintu itu.” ialah ayat?",["Seruan","Penyata","Tanya","Perintah"],3]]},
+{n:"Kata Ganda",c:0x99f6e4,k:"#0d9488",q:[
+["Antara berikut, kata majmuk ialah?",["kereta api","buku-buku","berlari","pelajar"],0],
+["Kata ganda separa bagi “daun” ialah?",["daun-daun","dedaun","daundaun","daun-daunan"],1],
+["Antara berikut, kata ganda berentak ialah?",["anak-anak","jalan-jalan","sayur-mayur","kecil-kecilan"],2],
+["“Kerusi roda” ialah kata?",["ganda","majmuk","tunggal","terbitan"],1],
+["Antara berikut, kata tunggal ialah?",["makanan","pemakan","memakan","makan"],3]]}];
+const el=$("cw"),R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;el.appendChild(R.domElement);
+const S=new THREE.Scene();const skyC=document.createElement("canvas");skyC.width=2;skyC.height=256;const skyX=skyC.getContext("2d"),skyT=new THREE.CanvasTexture(skyC);S.background=skyT;S.fog=new THREE.Fog(0xcfe8ff,60,230);
+const C=new THREE.PerspectiveCamera(60,1,.5,500);
+function rs(){const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}addEventListener("resize",rs);rs();
+const hl=new THREE.HemisphereLight(0xffffff,0x6b8e5a,1.0);S.add(hl);const dl=new THREE.DirectionalLight(0xffffff,1);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);const shc=dl.shadow.camera;shc.left=shc.bottom=-50;shc.right=shc.top=50;shc.near=1;shc.far=200;dl.shadow.bias=-.0005;dl.position.set(30,50,20);S.add(dl,dl.target);
+const M=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0});
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(640,560),M(0x7cc46a));gr.rotation.x=-Math.PI/2;gr.position.set(20,0,-80);S.add(gr);
+(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,128,128);for(let i=0;i<900;i++){const v=200+Math.random()*55|0;x.fillStyle="rgba("+(v-70)+","+v+","+(v-90)+",.35)";x.fillRect(Math.random()*128,Math.random()*128,2+Math.random()*3,2+Math.random()*3)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(160,140);gr.material.map=t})();
+function spr(t,col,sz){const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.font="bold 56px system-ui";x.textAlign="center";x.textBaseline="middle";x.lineWidth=10;x.strokeStyle="#000";x.strokeText(t,128,128,250);x.fillStyle=col;x.fillText(t,128,128,250);
+const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,fog:false}));s.scale.set(sz,sz,1);return s}
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const orbs=[],blk=[],V=[{x:0,z:0},{x:170,z:-30},{x:230,z:-200},{x:60,z:-260},{x:-110,z:-230},{x:-220,z:-110},{x:-200,z:60},{x:-60,z:140}],OF=[[0,-3],[-23,-1],[23,-1],[-6,19],[9,25]],HS=[[-14,-12,0],[0,-17,1],[14,-12,2],[-17,11,3],[17,11,1]],RC=[0xe53935,0x2d6cdf,0xfb8c00,0x8e24aa];
+function house(x,z,rc){const g=new THREE.Group(),bd=new THREE.Mesh(new THREE.BoxGeometry(6,4,5),M(0xf6efe0));bd.position.y=2;
+const rf=new THREE.Mesh(new THREE.ConeGeometry(5.6,2.6,4),M(rc));rf.rotation.y=Math.PI/4;rf.scale.z=.9;rf.position.y=5.3;
+const dr=new THREE.Mesh(new THREE.BoxGeometry(1.2,2.2,.1),M(0x6b4423));dr.position.set(0,1.1,2.55);
+const w1=new THREE.Mesh(new THREE.BoxGeometry(1,1,.1),M(0x9ad7ff));w1.position.set(-2,2.4,2.55);const w2=w1.clone();w2.position.x=2;
+g.add(bd,rf,dr,w1,w2);g.position.set(x,0,z);S.add(g);blk.push({x,z,w:3,d:2.5})}
+function npc(c,h){const g=new THREE.Group(),k=0x111111,s=0xf1c27d;
+g.add(part(.5,1.1,.5,0x374151,-.27,1.1,0),part(.5,1.1,.5,0x374151,.27,1.1,0),part(1.1,1.2,.55,c,0,2.3,0),part(.45,1.1,.45,s,-.8,2.3,0),part(.45,1.1,.45,s,.8,2.3,0),part(.9,.85,.85,s,0,3.15,0),dome(h,3.15),bx(.12,.16,.05,-.2,2.77,.44,k),bx(.12,.16,.05,.2,2.77,.44,k),bx(.36,.07,.05,0,2.53,.44,k));return g}
+const shops=[],TN=["Kampung","Jepun","Musim Sejuk","Bandar","Mesir","Musim Luruh","Eropah","Musim Bunga"];
+const TH=[{g:0x86d072,b:0xf6efe0,s:"c",r:[0xe53935,0x2d6cdf,0xfb8c00,0x8e24aa]},{g:0xfbcfe8,b:0xf5f0e6,s:"c",r:[0x7f1d1d,0x374151],d:"sakura"},{g:0xf1f5f9,b:0xbfdbfe,s:"c",r:[0xffffff,0x93c5fd],d:"snow"},{g:0x9ca3af,b:0xcbd5e1,s:"t",r:[0x475569,0x1e293b]},{g:0xf3d9a0,b:0xe2c27d,s:"p",r:[],d:"palm"},{g:0xe8b27a,b:0xf6efe0,s:"c",r:[0x92400e,0xb45309],d:"autumn"},{g:0x8fcf8f,b:0xcfcfcf,s:"c",r:[0x1e3a8a,0x334155]},{g:0xd9f99d,b:0xfdf2f8,s:"c",r:[0xec4899,0xa855f7],d:"bunga"}];
+const BQ=[["Peribahasa “Bagai kacang lupakan kulit” ditujukan kepada orang yang?",["Rajin bekerja","Lupa asal-usul selepas berjaya","Suka menolong","Sangat kedekut"],1],["“Panjang tangan” bermaksud?",["Suka mencuri","Pemurah","Sangat tinggi","Kuat"],0],["Gaya bahasa yang merendahkan diri, contoh “Pondok buruk ini tempat saya”, ialah?",["Hiperbola","Litotes","Sinkope","Paradoks"],1],["Penjodoh bilangan yang betul: tiga ___ rumah.",["biji","buah","ekor","orang"],1],["Maksud “mufakat” ialah?",["Persetujuan bersama","Pertengkaran","Perjalanan","Pertandingan"],0],["Pantun dua kerat dikenali juga sebagai?",["Talibun","Seloka","Pantun kilat","Syair"],2],["“Ali makan nasi dan Siti minum teh.” ialah ayat?",["Tunggal","Majmuk gabungan","Majmuk pancangan","Songsang"],1],["“Kuih-muih” ialah kata ganda?",["Penuh","Separa","Berentak","Berimbuhan"],2]];
+const dgT=new THREE.CylinderGeometry(.3,.4,2.4,6),dgC=new THREE.ConeGeometry(1.6,4,7),dgS=new THREE.SphereGeometry(1.7,8,6);
+function dec(d,x,z){if(!d)return;const t=new THREE.Mesh(dgT,M(0x7a5230));t.position.set(x,1.2,z);const c=new THREE.Mesh(d==="sakura"?dgS:dgC,M({sakura:0xf9a8d4,snow:0xe0f2fe,autumn:0xea7c1e,palm:0x22a45d,bunga:0xf472b6}[d]));c.position.set(x,d==="sakura"?3.6:4.2,z);S.add(t,c)}
+function bld(x,z,rc,th){const g=new THREE.Group(),s=th.s,h=s==="t"?8+Math.abs(Math.round(x*3+z))%7:4,bd=new THREE.Mesh(new THREE.BoxGeometry(6,s==="p"?.5:h,5),M(th.b));bd.position.y=s==="p"?.25:h/2;g.add(bd);
+if(s==="c"){const rf=new THREE.Mesh(new THREE.ConeGeometry(5.6,2.6,4),M(rc));rf.rotation.y=Math.PI/4;rf.scale.z=.9;rf.position.y=5.3;g.add(rf,bx(.7,1.6,.7,1.6,5.8,-.8,0x8b5a3c))}
+else if(s==="p"){const rf=new THREE.Mesh(new THREE.ConeGeometry(4.4,6.5,4),M(th.b));rf.rotation.y=Math.PI/4;rf.position.y=3.5;g.add(rf)}
+else g.add(bx(6.6,.5,5.6,0,h+.25,0,rc));
+g.add(bx(1.2,2.2,.1,0,1.1,2.55,0x6b4423));(s==="t"?Array.from({length:Math.floor((h-2)/2.2)},(_,i)=>3.4+i*2.2):[2.4]).forEach(y=>[-2,2].forEach(wx=>g.add(bx(1,1,.1,wx,y,2.55,0x9ad7ff))));
+g.position.set(x,0,z);S.add(g);blk.push({x,z,w:3,d:2.5})}
+function capG(r,h){const p=[];for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;p.push(new THREE.Vector2(r*Math.sin(a),-(h-r)-r*Math.cos(a)))}for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;p.push(new THREE.Vector2(r*Math.cos(a),-r+r*Math.sin(a)))}return new THREE.LatheGeometry(p,18)}
+function dome(c,y){const m=new THREE.Mesh(new THREE.SphereGeometry(.5,24,14,0,Math.PI*2,0,Math.PI*.4),M(c));m.scale.set(.96,.92,.93);m.position.y=(y||0)-.43;return m}
+function sg(k,w,h,d){let g;if(A.bt==="roblox"){g=new THREE.BoxGeometry(w,h,d);g.translate(0,-h/2,0)}else if(k==="h"){g=new THREE.SphereGeometry(.5,28,20);g.scale(w,h,d);g.translate(0,-h/2,0)}else{g=capG(w/2,h);g.scale(1,1,d/w)}return g}
+function shape(){const r=A.bt==="roblox",D=r?[[.5,1.1,.5,.27,1.1],[1.1,1.2,.55,2.3],[.45,1.1,.45,.8,2.3],[.9,.85,.85,3.15]]:[[.46,1.7,.46,.24,1.7],[1,1.5,.6,3.05],[.36,1.4,.36,.66,2.75],[.9,.9,.85,3.98]];
+[lL,lR].forEach((m,i)=>{m.geometry=sg("l",D[0][0],D[0][1],D[0][2]);m.position.set((i?1:-1)*D[0][3],D[0][4],0)});tor.geometry=sg("t",D[1][0],D[1][1],D[1][2]);tor.position.y=D[1][3];
+[aL,aR].forEach((m,i)=>{m.geometry=sg("a",D[2][0],D[2][1],D[2][2]);m.position.set((i?1:-1)*D[2][3],D[2][4],0)});hd.geometry=sg("h",D[3][0],D[3][1],D[3][2]);hd.position.y=D[3][3];st.scale.set(r?1:.9,1,r?1:1.2);const sp2=new THREE.SphereGeometry(1,12,8);
+[lL,lR].forEach(m=>{(m.userData.e||[]).forEach(x=>m.remove(x));const sh=new THREE.Mesh(sp2,M(0x1f2937));sh.scale.set(.27,.14,.42);sh.position.set(0,-(r?1.1:1.7)+.08,.1);m.add(sh);m.userData.e=[sh]});
+[aL,aR].forEach(m=>{(m.userData.e||[]).forEach(x=>m.remove(x));const hn=new THREE.Mesh(sp2,M(A.skin));hn.scale.setScalar(r?.2:.17);hn.position.y=-(r?1.1:1.4)+.02;m.add(hn);m.userData.e=[hn]})}
+function col(){for(const b of blk){const px=pl.position.x-b.x,pz=pl.position.z-b.z,ox=b.w+.5-Math.abs(px),oz=b.d+.5-Math.abs(pz);if(ox>0&&oz>0){if(ox<oz)pl.position.x+=Math.sign(px||1)*ox;else pl.position.z+=Math.sign(pz||1)*oz}}}
+const SN=['Frasa Nama','Frasa Kerja','Frasa Adjektif','Frasa Sendi Nama','Permainan Tradisional','Ayat Gramatis','Isi Pidato','Sebutan & Intonasi'];
+const SQ=[[['Frasa nama berinti kata?',['Kerja','Adjektif','Nama','Sendi nama'],2],['Antara berikut, frasa nama ialah?',['permainan tradisional','bermain gasing','sangat seronok','di halaman'],0],['Dalam “Wau bulan itu cantik.”, frasa nama ialah?',['cantik','itu cantik','bulan itu cantik','Wau bulan itu'],3],['Antara berikut, yang BUKAN frasa nama?',['kanak-kanak kampung','sedang berlari','batu seremban','guru besar'],1],['Penerang dalam frasa nama “gasing kayu” ialah?',['gasing','gasing kayu','kayu','tiada'],2]],
+[['Frasa kerja berinti kata?',['Kerja','Nama','Adjektif','Hubung'],0],['Antara berikut, frasa kerja ialah?',['permainan tradisional','sangat gembira','di padang','sedang bermain congkak'],3],['Dalam “Mereka menerbangkan wau.”, frasa kerja ialah?',['Mereka','menerbangkan wau','wau','Mereka menerbangkan'],1],['Kata bantu dalam “akan bermain” ialah?',['bermain','akan bermain','akan','tiada'],2],['Antara berikut, yang BUKAN frasa kerja?',['menarik tali','meniup seruling','sangat panjang','membaling gasing'],2]],
+[['Frasa adjektif berinti kata?',['Nama','Adjektif','Kerja','Sendi nama'],1],['Antara berikut, frasa adjektif ialah?',['bermain gasing','di kampung','kanak-kanak','sangat meriah'],3],['Dalam “Wau itu sungguh cantik.”, frasa adjektif ialah?',['Wau itu','sungguh cantik','itu sungguh','Wau'],1],['Kata penguat dalam “amat seronok” ialah?',['seronok','amat seronok','tiada','amat'],3],['Antara berikut, yang BUKAN frasa adjektif?',['agak lambat','paling pantas','sedang berlari','sangat tinggi'],2]],
+[['Frasa sendi nama bermula dengan kata?',['kerja','sendi nama','adjektif','hubung'],1],['Antara berikut, frasa sendi nama ialah?',['sedang bermain','sangat besar','permainan itu','di halaman rumah'],3],['Kata sendi nama dalam “bermain dengan sepupu” ialah?',['bermain','sepupu','dengan','dengan sepupu'],2],['Hadiah ini diberikan ___ guru.',['kepada','di','ke','dalam'],0],['Antara berikut, yang BUKAN frasa sendi nama?',['ke padang','bermain wau','dari kampung','untuk adik'],1]],
+[['Permainan memutar alat kayu dengan tali ialah?',['Congkak','Batu seremban','Wau','Gasing'],3],['Permainan menggunakan lima biji batu kecil ialah?',['Batu seremban','Gasing','Congkak','Wau'],0],['Permainan menggunakan papan berlubang dan biji ialah?',['Gasing','Wau','Congkak','Sepak raga'],2],['Wau diterbangkan di?',['Laut','Tanah','Sungai','Udara'],3],['Mengapa permainan tradisional wajar dipelihara?',['Kerana mahal','Kerana warisan budaya bangsa','Kerana moden','Kerana mudah rosak'],1]],
+[['Ayat gramatis mesti mempunyai?',['Gambar','Kata hubung sahaja','Subjek dan predikat','Subjek sahaja'],2],['Pilih ayat yang gramatis.',['Mereka congkak bermain beranda di.','Bermain mereka di congkak beranda.','Di mereka bermain beranda.','Mereka bermain congkak di beranda.'],3],['Kanak-kanak itu ___ wau di padang.',['menerbangkan','menerbang','terbangkan','diterbang'],0],['Pilih ayat yang betul penggunaan kata hubung.',['Dia supaya rajin berlatih.','Dia rajin berlatih supaya dapat menang.','Supaya dia rajin berlatih dapat.','Dia rajin supaya berlatih tidak.'],1],['Pilih ayat yang mengandungi frasa sendi nama.',['Adik sangat gembira.','Adik pergi.','Adik bermain di padang.','Adik tidur sahaja.'],2]],
+[['Bahagian pidato yang memperkenalkan tajuk ialah?',['Penutup','Pembukaan','Isi','Rumusan'],1],['Dalam pidato, idea utama disokong dengan?',['Gambar sahaja','Bunyi','Tiada','Huraian dan contoh'],3],['Dalam latihan hari ini, pidato perlu ada sekurang-kurangnya berapa idea utama?',['1','2','3','10'],2],['Penutup pidato biasanya mengandungi?',['Rumusan dan ucapan terima kasih','Isi baharu yang panjang','Hanya soalan','Tiada apa-apa'],0],['Idea utama yang sesuai untuk pidato “Permainan Tradisional Warisan Kita”?',['Harga petrol','Permainan tradisional memupuk kerjasama','Cuaca di Eropah','Cara membeli telefon'],1]],
+[['Sebutan baku bagi “apa” ialah?',['a-pe','e-pe','a-pa','a-pi'],2],['Jeda dalam pidato bertujuan?',['Melupakan teks','Menyorok','Menukar tajuk','Memberi penekanan dan masa kepada pendengar'],3],['Intonasi yang sesuai untuk menyampaikan semangat ialah?',['Nada mendatar','Nada bersemangat dan jelas','Berbisik','Tergesa-gesa'],1],['Gaya penyampaian yang bertatasusila ialah?',['Membelakangi penonton','Bergurau kasar','Menunduk sahaja','Memandang pendengar dan berbahasa sopan'],3],['Tanda koma dalam teks pidato menunjukkan?',['Berhenti seketika','Berhenti lama','Menjerit','Tiada makna'],0]]];
+const SB=[['Dalam “Kanak-kanak di kampung itu gemar bermain congkak.”, frasa nama sebagai subjek ialah?',['gemar bermain congkak','bermain congkak','di kampung itu','Kanak-kanak di kampung itu'],3],['Frasa kerja dalam “Mereka sedang memutar gasing di halaman.” ialah?',['Mereka','di halaman','sedang memutar gasing','gasing di halaman'],2],['Frasa adjektif dalam “Pertandingan gasing itu sangat meriah.” ialah?',['Pertandingan gasing','sangat meriah','gasing itu','itu sangat'],1],['Frasa sendi nama dalam “Dia bermain dengan rakan-rakan.” ialah?',['Dia bermain','bermain dengan','dengan rakan-rakan','rakan-rakan'],2],['Permainan yang menggunakan bola rotan dan tidak boleh disentuh dengan tangan ialah?',['Congkak','Sepak raga','Batu seremban','Gasing'],1],['Pilih ayat yang gramatis dan mengandungi frasa sendi nama.',['Kanak-kanak itu bermain congkak di beranda rumah.','Kanak-kanak itu bermain di congkak beranda rumah.','Bermain kanak-kanak itu congkak di beranda.','Kanak-kanak itu congkak bermain beranda di rumah.'],0],['Urutan struktur pidato yang betul ialah?',['Penutup, isi, pembukaan','Pembukaan, isi utama, penutup','Isi, penutup, pembukaan','Isi utama sahaja'],1],['Untuk menekankan isi penting dalam pidato, penutur patut?',['Bercakap laju tanpa jeda','Membaca dengan nada mendatar','Menukar nada dan berhenti seketika sebelum isi penting','Berbisik'],2]];
+const SQ2=[[['Frasa nama berinti kata?',['Kerja','Adjektif','Nama','Sendi nama'],2],['Antara berikut, frasa nama dalam bahan ialah?',['dimainkan sejak zaman dahulu','kawasan lapang','amat terkenal','di dalam rumah'],1],['Dalam frasa “bola sepak raga”, inti frasa nama ialah?',['sepak','raga','bola','sepak raga'],2],['Antara berikut, yang BUKAN frasa nama?',['kenduri kahwin','sukan moden','permainan tradisional','melestarikan warisan'],3],['“Ketiadaan kawasan lapang” ialah frasa?',['nama','kerja','adjektif','sendi nama'],0]],
+[['Frasa kerja berinti kata?',['Kerja','Nama','Adjektif','Hubung'],0],['Antara berikut, frasa kerja dalam bahan ialah?',['kawasan lapang','mempererat silaturahim','amat terkenal','pelbagai suku kaum'],1],['Dalam “Pemain menyepak bola sepak raga.”, frasa kerja ialah?',['Pemain','bola sepak raga','menyepak bola sepak raga','Pemain menyepak'],2],['Antara berikut, frasa kerja ialah?',['menajamkan fikiran','kesibukan masa','sukan moden','di kawasan lapang'],0],['Antara berikut, yang BUKAN frasa kerja?',['melestarikan warisan','memanfaatkan masa senggang','peranan ibu bapa','mempererat silaturahim'],2]],
+[['Frasa adjektif berinti kata?',['Nama','Adjektif','Kerja','Sendi nama'],1],['Antara berikut, frasa adjektif dalam bahan ialah?',['amat terkenal','bola sepak raga','di kawasan lapang','menyepak bola'],0],['Dalam “Permainan itu unik lagi menarik.”, frasa adjektif ialah?',['Permainan itu','unik lagi menarik','itu unik','menarik lagi'],1],['Kata penguat dalam “amat terkenal” ialah?',['terkenal','amat terkenal','tiada','amat'],3],['Antara berikut, yang BUKAN frasa adjektif?',['sangat popular','agak sukar','amat menarik','menyepak bola'],3]],
+[['Frasa sendi nama bermula dengan kata?',['kerja','sendi nama','adjektif','hubung'],1],['Antara berikut, frasa sendi nama dalam bahan ialah?',['dalam majlis keramaian','permainan tradisional','amat terkenal','menyepak bola'],0],['Kata sendi nama dalam “pada masa lapang” ialah?',['masa','lapang','pada','masa lapang'],2],['Bola itu disepak ___ arah bekas.',['ke','di','dari','pada'],0],['Antara berikut, yang BUKAN frasa sendi nama?',['di kawasan lapang','di dalam rumah','oleh semua golongan','menajamkan fikiran'],3]],
+[['Sepak manggis dimainkan menggunakan bola?',['getah','sepak raga','kasut','kain'],1],['Dalam sepak manggis, pemain menyepak bola ke arah bekas yang?',['diletakkan di tanah','dipegang pemain','digantung tinggi','ditanam'],2],['Sepak manggis menjadi produk pelancongan budaya, khususnya bagi suku kaum?',['Iban','Bajau','Kadazan','Melayu'],1],['Antara berikut, sistem undian untuk memulakan permainan ialah?',['Lat Ta Li Lat Tham Plom','Sepak manggis','Galah panjang','Tibow'],0],['Antara berikut, contoh permainan tradisional dalam peta minda ialah?',['Futsal','Boling','Badminton','Ceper'],3]],
+[['Ayat gramatis mesti mempunyai?',['Gambar','Kata hubung sahaja','Subjek dan predikat','Subjek sahaja'],2],['Pilih ayat yang gramatis.',['Dimainkan sepak oleh golongan manggis semua.','Oleh dimainkan sepak golongan semua.','Semua oleh sepak manggis golongan dimainkan.','Sepak manggis dimainkan oleh semua golongan.'],3],['Pemain mesti ___ kemahiran untuk menyepak bola.',['mempunyai','mempunya','dipunyai','punyakan'],0],['Pilih ayat yang mengandungi frasa sendi nama.',['Permainan itu menarik.','Murid bermain di kawasan lapang.','Dia sangat gembira.','Mereka bermain.'],1],['Pilih ayat yang betul penggunaan kata hubung.',['Permainan kerana kembali tradisional popular.','Permainan tradisional kembali popular kerana menjadi produk pelancongan.','Kerana permainan popular tradisional kembali menjadi.','Permainan tradisional kerana popular kembali.'],1]],
+[['Dalam peta minda, antara punca pengabaian permainan tradisional ialah?',['Ketiadaan kawasan lapang','Peranan ibu bapa','Menajamkan fikiran','Mempererat silaturahim'],0],['Antara kepentingan permainan tradisional ialah?',['Kesan teknologi maklumat','Melestarikan warisan','Pengenalan sukan moden','Kesuntukan masa'],1],['Siapakah yang berperanan dalam usaha pemeliharaan permainan tradisional?',['Pemain sukan sahaja','Pelancong sahaja','Kerajaan, pihak swasta, masyarakat dan ibu bapa','Tiada sesiapa'],2],['Bahagian pidato yang memperkenalkan tajuk ialah?',['Penutup','Pembukaan','Isi','Rumusan'],1],['Dalam latihan hari ini, pidato perlu ada sekurang-kurangnya berapa idea utama?',['1','2','3','10'],2]],
+[['Sebutan baku bagi “apa” ialah?',['a-pe','e-pe','a-pa','a-pi'],2],['Pidato yang baik disampaikan dengan sebutan yang?',['Perlahan sekali','Tidak jelas','Berbisik','Betul dan jelas'],3],['Jeda dalam pidato bertujuan?',['Melupakan teks','Menyorok','Menukar tajuk','Memberi penekanan dan masa kepada pendengar'],3],['Intonasi yang sesuai untuk menyampaikan semangat ialah?',['Nada mendatar','Nada bersemangat dan jelas','Berbisik','Tergesa-gesa'],1],['Tanda koma dalam teks pidato menunjukkan?',['Berhenti seketika','Berhenti lama','Menjerit','Tiada makna'],0]]];
+const SB2=[['Dalam “Pemain yang berjaya akan dikira sebagai pemenang.”, frasa nama sebagai subjek ialah?',['akan dikira','sebagai pemenang','Pemain yang berjaya','dikira sebagai pemenang'],2],['Frasa kerja dalam “Kerajaan sedang melestarikan permainan tradisional.” ialah?',['Kerajaan sedang','permainan tradisional','sedang melestarikan permainan tradisional','Kerajaan'],2],['Frasa adjektif dalam “Malaysia amat terkenal dengan permainan tradisional.” ialah?',['Malaysia amat','amat terkenal','dengan permainan tradisional','permainan tradisional'],1],['Frasa sendi nama dalam “Pemain menyepak bola ke arah bekas.” ialah?',['Pemain menyepak','menyepak bola','bola ke arah','ke arah bekas'],3],['Antara berikut, yang BUKAN sistem undian untuk memulakan permainan dalam bahan?',['Cabut lidi','Wan Tu Zum','Lambung duit syiling','Sepak manggis'],3],['Pilih ayat yang gramatis dan mengandungi frasa sendi nama.',['Sepak manggis dimainkan dalam majlis keramaian.','Sepak manggis dalam dimainkan majlis keramaian.','Dimainkan sepak manggis majlis dalam keramaian.','Majlis keramaian sepak dalam dimainkan manggis.'],0],['Urutan struktur pidato yang betul ialah?',['Penutup, isi, pembukaan','Pembukaan, isi utama, penutup','Isi, penutup, pembukaan','Isi utama sahaja'],1],['Untuk menekankan isi penting dalam pidato, penutur patut?',['Bercakap laju tanpa jeda','Membaca dengan nada mendatar','Menukar nada dan berhenti seketika sebelum isi penting','Berbisik'],2]];
+Z.forEach((z,i)=>{z.n=SN[i];z.q=SQ2[i]});BQ.length=0;BQ.push(...SB2);
+const PAS='Sepak manggis ialah permainan tradisional di Sabah. Pemain menyepak bola sepak raga ke arah bekas yang digantung tinggi. Pemenang mendapat wang atau barang dalam bekas itu.';
+Z[4].q[0]=['Apakah tujuan pemain dalam permainan ini?',['Menyepak bola supaya mengenai bekas yang digantung','Menyimpan wang di dalam bekas','Menjatuhkan tiang bekas','Menangkap bola dengan tangan'],0,PAS];
+Z[4].q[1]=['Berdasarkan petikan, apakah yang diperoleh pemenang?',['Piala emas','Wang atau barang dalam bekas','Bola sepak raga','Tiket pelancongan'],1,PAS];
+Z[4].q[2]=['Frasa sendi nama dalam petikan ialah?',['Pemain menyepak','bola sepak raga','permainan tradisional','ke arah bekas'],3,PAS];
+Z[1].q[3]=['Pilih SEMUA frasa kerja.',['menajamkan fikiran','kesibukan masa','mempererat silaturahim','sukan moden'],[0,2]];
+Z[3].q[4]=['Pilih SEMUA frasa sendi nama.',['di kawasan lapang','menajamkan fikiran','dalam majlis keramaian','sukan moden'],[0,2]];
+Z[5].q[2]=['Ayat “Permainan itu dimainkan dengan oleh kanak-kanak.” mengandungi kesalahan. Pilih ayat yang betul.',['Permainan itu dimainkan oleh kanak-kanak.','Permainan itu dimainkan dengan kanak-kanak oleh.','Permainan itu dengan dimainkan kanak-kanak.','Permainan itu oleh dimainkan dengan kanak-kanak.'],0];
+Z[6].q[4]=['Pilih hujah yang paling kukuh untuk menyokong bahawa permainan tradisional wajar dipelihara.',['Ia melestarikan warisan dan mempererat silaturahim','Ia ada dalam buku teks','Ia tidak memerlukan wang','Semua orang pernah memainkannya'],0];
+const IS='Permainan tradisional sudah ketinggalan zaman, maka remaja patut bermain permainan digital sahaja.',SHJ='Sukan moden telah diperkenalkan sehingga permainan tradisional kurang diminati.',OJ=['Frasa nama','Frasa kerja','Frasa adjektif','Frasa sendi nama'],JM={FN:0,FK:1,FA:2,FS:3};
+const SAMP='Salam sejahtera kepada semua. Hari ini saya akan berpidato tentang permainan tradisional. Pada pendapat saya, permainan tradisional tidak ketinggalan zaman. Pertama, permainan tradisional melestarikan warisan bangsa. Kedua, permainan ini mempererat silaturahim antara rakan. Ketiga, sepak manggis menjadi produk pelancongan budaya di Sabah. Oleh itu, marilah kita memelihara permainan tradisional. Sekian, terima kasih.';
+const DQB=[['Apakah pendirian penutur?',['Tidak setuju permainan tradisional ketinggalan zaman','Setuju permainan tradisional ketinggalan zaman','Tiada pendirian','Hanya bercerita tentang sukan'],0],['Berapakah idea utama yang disebut penutur?',['1','2','3','4'],2],['Apakah ajakan penutur di bahagian penutup?',['Bermain permainan digital','Memelihara permainan tradisional','Membeli peralatan sukan moden','Menghentikan pelancongan'],1],['Di manakah penutur paling sesuai berjeda?',['Di tengah-tengah perkataan','Selepas setiap perkataan','Selepas salam dan sebelum idea pertama','Tiada jeda'],2]];
+const PQ=[['Sebelum mula berpidato, penutur patut?',['Memberi salam dan memperkenalkan tajuk','Terus menyebut penutup','Membelakangi pendengar','Membaca tanpa suara'],0],['Intonasi yang sesuai ketika menyebut isu penting ialah?',['Nada mendatar','Menukar nada dan berjeda seketika','Berbisik','Tergesa-gesa'],1],['Gaya penyampaian yang bertatasusila ialah?',['Bergurau kasar','Menunduk sahaja','Memandang pendengar dan berbahasa sopan','Membelakangi penonton'],2],['Urutan pidato yang betul ialah?',['Penutup, isi, pembukaan','Pembukaan, isi utama, penutup','Isi, penutup, pembukaan','Isi utama sahaja'],1],['Sebutan baku bagi “apa” ialah?',['a-pe','e-pe','a-pa','a-pi'],2],['Suara yang baik ketika berpidato ialah?',['Terlalu perlahan','Terlalu laju','Tidak jelas','Jelas dan didengari semua pendengar'],3]];
+const KP=[['Budaya',[['Permainan tradisional melestarikan warisan bangsa.','melestarikan warisan bangsa','FK'],['Sepak manggis masih dimainkan dalam majlis keramaian seperti kenduri kahwin.','dalam majlis keramaian','FS'],['Pelbagai bangsa dan suku kaum mempunyai permainan tradisional yang perlu dihargai.','pelbagai bangsa dan suku kaum','FN']],'Cuaca di Sabah sering hujan.'],
+['Sosial',[['Permainan tradisional mempererat silaturahim antara rakan dan keluarga.','mempererat silaturahim','FK'],['Permainan tradisional dimainkan oleh lelaki dan perempuan, kanak-kanak dan orang dewasa.','oleh lelaki dan perempuan','FS'],['Pelbagai bangsa dan suku kaum dapat bergaul melalui permainan tradisional.','melalui permainan tradisional','FS']],'Harga tiket wayang semakin naik.'],
+['Ekonomi',[['Sepak manggis menjadi produk pelancongan budaya yang menjana pendapatan bagi negeri Sabah.','bagi negeri Sabah','FS'],['Pelancongan budaya menjanakan sumber ekonomi melalui permainan tradisional.','menjanakan sumber ekonomi','FK'],['Pelancong tertarik untuk menyaksikan permainan tradisional yang unik.','permainan tradisional yang unik','FN']],'Buah durian musim ini sangat banyak.'],
+['Minda dan masa senggang',[['Permainan tradisional menajamkan fikiran pemain.','menajamkan fikiran','FK'],['Permainan tradisional memanfaatkan masa senggang dengan aktiviti yang berfaedah.','dengan aktiviti yang berfaedah','FS'],['Pemain mesti mempunyai kemahiran untuk menyepak bola ke arah bekas.','ke arah bekas','FS']],'Pasar malam dibuka setiap Jumaat.'],
+['Pemeliharaan',[['Kerajaan berperanan memelihara permainan tradisional.','memelihara permainan tradisional','FK'],['Pihak swasta, masyarakat dan ibu bapa juga berperanan memeliharanya.','pihak swasta, masyarakat dan ibu bapa','FN'],['Permainan tradisional kembali popular apabila diangkat sebagai produk pelancongan budaya.','sebagai produk pelancongan budaya','FS']],'Kereta api tiba pada pukul lapan.'],
+['Moden dan relevan',[['Permainan tradisional masih relevan kerana boleh dipelihara melalui pelancongan budaya.','melalui pelancongan budaya','FS'],['Walaupun ada sukan moden, permainan tradisional tetap melestarikan warisan.','melestarikan warisan','FK'],['Ketiadaan kawasan lapang boleh diatasi dengan peranan kerajaan dan masyarakat.','Ketiadaan kawasan lapang','FN']],'Harga petrol naik tahun ini.']];
+KP.forEach((k,i)=>{const n=k[0],h=k[1],x=k[2],d=DQB[i%4];Z[i].n=n;
+Z[i].q=[['Pendirian manakah selaras dengan hujah: “'+h[0][0]+'”?',['Tidak setuju permainan tradisional ketinggalan zaman','Setuju permainan tradisional ketinggalan zaman','Tiada pendirian','Isu tidak berkaitan'],0,IS],
+['Pilih SEMUA hujah yang menyokong pendirian “tidak setuju”.',[h[0][0],SHJ,h[1][0],x,h[2][0]],[0,2,4]],
+['Apakah jenis frasa bagi “'+h[1][1]+'” dalam hujah ini?',OJ,JM[h[1][2]],h[1][0]],
+[d[0],d[1],d[2],SAMP,true],PQ[i]];
+BQ[i]=['Pilih kesimpulan terbaik untuk pendirian “tidak setuju” dari perspektif '+n.toLowerCase()+'.',[h[0][0]+' Oleh itu, permainan tradisional wajar dipelihara.','Permainan tradisional tidak penting.','Remaja hanya perlu bermain permainan digital.','Isu ini tiada kaitan dengan budaya.'],0]});
+Z.forEach((z,i)=>{const qx=V[i].x,qz=V[i].z;
+const t=new THREE.Mesh(new THREE.PlaneGeometry(84,84),M(z.c));t.rotation.x=-Math.PI/2;t.position.set(qx,.02,qz);S.add(t);
+const th=TH[i];t.material.color.set(th.g);
+HS.forEach(([ax,az,k],j)=>bld(qx+ax,qz+az,th.r.length?th.r[(k+i)%th.r.length]:0xcc3333,th));
+bld(qx-32,qz+8,0x2563eb,{b:0xffffff,s:"c"});shops.push({x:qx-32,z:qz+12,cool:false});const sg=spr("KEDAI","#fff",7);sg.position.set(qx-32,8,qz+8);S.add(sg);
+for(let k=0;k<14;k++){const a=rnd()*6.28,r=36+rnd()*6;dec(th.d,qx+Math.cos(a)*r,qz+Math.sin(a)*r)}
+for(let k=0;k<14;k++){const f=new THREE.Mesh(new THREE.SphereGeometry(.25,6,4),M([0xff6b9d,0xffd93d,0xffffff][k%3]));f.position.set(qx+(rnd()-.5)*46,.25,qz+(rnd()-.5)*46);S.add(f)}
+const lb=spr(TN[i],"#fff",26);lb.position.set(qx,19,qz);S.add(lb);
+z.q.forEach((q,j)=>{const x=qx+OF[j][0]+(rnd()-.5)*3,zz=qz+OF[j][1]+(rnd()-.5)*3;
+const g=new THREE.Group(),o=npc(+("0x"+z.k.slice(1)),[0x3b2417,0x111111,0xe6c34a,0xc0392b,0xf2f2f2][(i+j)%5]);
+const b=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,40,8,1,true),new THREE.MeshBasicMaterial({color:new THREE.Color(z.k),transparent:true,opacity:.3,fog:false}));b.position.y=19;
+const m=spr("!","#ffd93d",2.6);m.position.y=5;g.add(o,b,m);g.position.set(x,0,zz);S.add(g);orbs.push({g,o,m,x,z:zz,q,zi:i,done:false,cool:false})});
+{const g=new THREE.Group(),o=npc(0x111111,0xc0392b),m=spr("!","#ff4d4d",4);o.scale.setScalar(1.9);m.position.y=9;g.add(o,m);g.position.set(qx,0,qz+10);g.visible=false;S.add(g);orbs.push({g,o,m,x:qx,z:qz+10,q:BQ[i],zi:i,done:false,cool:false,boss:true,hid:true})}
+});
+const rd=[];V.forEach((v,i)=>{if(!i)return;const a=V[i-1],dx=v.x-a.x,dz=v.z-a.z,g=new THREE.PlaneGeometry(5,Math.hypot(dx,dz));g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,M(0xd9c28a));m.position.set((a.x+v.x)/2,.03,(a.z+v.z)/2);m.rotation.y=Math.atan2(dx,dz);S.add(m);rd.push([a,v])});
+function dseg(px,pz,a,b){const dx=b.x-a.x,dz=b.z-a.z;let t=((px-a.x)*dx+(pz-a.z)*dz)/(dx*dx+dz*dz);t=Math.max(0,Math.min(1,t));return Math.hypot(px-a.x-t*dx,pz-a.z-t*dz)}
+const tg=new THREE.CylinderGeometry(.3,.5,2.4,10),lg=new THREE.ConeGeometry(2,3.8,12),NT=600,tI=new THREE.InstancedMesh(tg,M(0x7a5230),NT),lI=new THREE.InstancedMesh(lg,M(0xffffff),NT),l2=new THREE.InstancedMesh(new THREE.ConeGeometry(1.5,3.2,12),M(0xffffff),NT),dm=new THREE.Object3D();let nt=0;
+for(let i=0;i<5000&&nt<NT;i++){const x=-270+rnd()*600,z=-340+rnd()*530;if(V.some(v=>Math.hypot(v.x-x,v.z-z)<42)||rd.some(([a,b])=>dseg(x,z,a,b)<6))continue;
+dm.position.set(x,1,z);dm.scale.setScalar(1);dm.updateMatrix();tI.setMatrixAt(nt,dm.matrix);dm.position.y=4;dm.scale.setScalar(.8+rnd()*.7);dm.updateMatrix();lI.setMatrixAt(nt,dm.matrix);dm.position.y=4+2*dm.scale.x;dm.updateMatrix();l2.setMatrixAt(nt,dm.matrix);const cc=new THREE.Color().setHSL(.27+rnd()*.08,.5,.25+rnd()*.14);lI.setColorAt(nt,cc);l2.setColorAt(nt,cc);blk.push({x,z,w:.5,d:.5});nt++}
+tI.count=lI.count=l2.count=nt;S.add(tI,lI,l2);
+{const bg=new THREE.SphereGeometry(1,10,8),rg=new THREE.DodecahedronGeometry(1,0),BN=260,bI=new THREE.InstancedMesh(bg,M(0xffffff),BN),rI=new THREE.InstancedMesh(rg,M(0xffffff),90);let nb=0,nr=0;
+for(let i=0;i<2500&&(nb<BN||nr<90);i++){const x=-270+rnd()*600,z=-340+rnd()*530;if(V.some(v=>Math.hypot(v.x-x,v.z-z)<42)||rd.some(([a,b])=>dseg(x,z,a,b)<5))continue;const rk=rnd()<.3;
+if(rk&&nr<90){dm.position.set(x,.3,z);dm.scale.set(.6+rnd(),.4+rnd()*.4,.6+rnd());dm.rotation.y=rnd()*6;dm.updateMatrix();rI.setMatrixAt(nr,dm.matrix);rI.setColorAt(nr++,new THREE.Color().setHSL(.1,.05,.4+rnd()*.2))}
+else if(!rk&&nb<BN){dm.position.set(x,.4,z);const s=.6+rnd()*.8;dm.scale.set(s,s*.7,s);dm.rotation.y=0;dm.updateMatrix();bI.setMatrixAt(nb,dm.matrix);bI.setColorAt(nb++,new THREE.Color().setHSL(.25+rnd()*.1,.5,.2+rnd()*.15))}}
+bI.count=nb;rI.count=nr;S.add(bI,rI);dm.rotation.set(0,0,0)}
+const sls=[],slg=new THREE.SphereGeometry(.8,18,12).scale(1,.75,1),slm=new THREE.MeshLambertMaterial({color:0x4ade80,transparent:true,opacity:.9});
+for(let i=0;i<30;i++){let x,z;do{x=-270+rnd()*590;z=-340+rnd()*520}while(V.some(v=>Math.hypot(v.x-x,v.z-z)<50));
+const g=new THREE.Group(),b=new THREE.Mesh(slg,slm);b.position.y=.55;g.add(b,bx(.15,.2,.05,-.3,.7,.71,0x111111),bx(.15,.2,.05,.3,.7,.71,0x111111));g.position.set(x,0,z);S.add(g);sls.push({g,hp:2,x0:x,z0:z,a:rnd()*6,cd:0,rt:0})}
+// Roblox-style character
+function part(w,h,d,c,x,y,z){let g;if(h/w>1.3||w>=1){g=capG(w/2,h);g.scale(1,1,d/w)}else{g=new THREE.SphereGeometry(.5,24,16);g.scale(w,h,d);g.translate(0,-h/2,0)}const m=new THREE.Mesh(g,M(c));m.position.set(x,y,z);return m}
+const pl=new THREE.Group(),skin=0xf5cd2f;
+const lL=part(.5,1.1,.5,0x2e9b4f,-.27,1.1,0),lR=part(.5,1.1,.5,0x2e9b4f,.27,1.1,0);
+const tor=part(1.1,1.2,.55,0x2d6cdf,0,2.3,0),aL=part(.45,1.1,.45,skin,-.8,2.3,0),aR=part(.45,1.1,.45,skin,.8,2.3,0);
+const hd=part(.9,.85,.85,skin,0,3.15,0);
+const fc=new THREE.Group(),hr=new THREE.Group(),st=new THREE.Group(),ex=new THREE.Group();hd.add(fc,hr);tor.add(st,ex);
+[-.3,-.62,-.94].forEach(y=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,.14,24),M(0xffffff));b.position.y=y;b.scale.z=.5;st.add(b)});
+const bdy=new THREE.Group();bdy.rotation.order="YXZ";bdy.add(lL,lR,tor,aL,aR,hd);pl.add(bdy);S.add(pl);
+let cuOpen=false,zm=1,atk=0,hp=5,jmp=false,vyp=0,mt,mh=5,L=1,coin=0,dn=null,ak="p",aT=.3,dmgB=0,spd=1,INV={w:{},eq:null,it:{}},spn=false,wmv=0,pw=0,spT=0;
+const swg=new THREE.BoxGeometry(.12,1.5,.12);swg.translate(0,-.75,0);const sword=new THREE.Mesh(swg,M(0xcbd5e1));sword.position.set(0,-1.05,.25);aR.add(sword);sword.add(bx(.5,.1,.16,0,-.1,0,0x7a5230));
+sword.visible=false;const H0=$("hint").textContent;function msg(t){$("hint").textContent=t;clearTimeout(mt);mt=setTimeout(()=>$("hint").textContent=H0,2500)}
+function updHp(){$("hp").textContent="❤️".repeat(hp)+"🖤".repeat(mh-hp)}
+function hurt(n){hp-=n;if(hp<=0){hp=mh;xp=Math.max(0,xp-10);const v=V.reduce((a,b)=>Math.hypot(a.x-pl.position.x,a.z-pl.position.z)<Math.hypot(b.x-pl.position.x,b.z-pl.position.z)?a:b);pl.position.set(v.x,0,v.z+8);upd();msg("Kau pengsan! −10 XP, bangun di kampung terdekat.")}updHp()}
+function attack(){if(busy||atk>0)return;atk=.3;const fx=Math.sin(pl.rotation.y),fz=Math.cos(pl.rotation.y);
+for(const s of sls){if(s.hp<=0)continue;const dx=s.g.position.x-pl.position.x,dz=s.g.position.z-pl.position.z,d=Math.hypot(dx,dz)||1;
+if(d<4&&(dx*fx+dz*fz)/d>.2){s.hp--;s.g.position.x+=dx/d*2;s.g.position.z+=dz/d*2;if(s.hp<=0){s.g.visible=false;s.rt=15;xp+=5;upd();msg("Slime dikalahkan! +5 XP")}}}}
+const A={skin:0xf5cd2f,hs:"pendek",hc:0x3b2417,face:"senyum",shirt:0x2d6cdf,pants:0x2e9b4f,stripe:false,ac:"tiada",sz:1,bt:"manusia"};
+try{Object.assign(A,JSON.parse(localStorage.getItem("dik3d")||"{}"))}catch(e){}
+function bx(w,h,d,x,y,z,c){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);return m}
+function look(){shape();hd.material.color.set(A.skin);aL.material.color.set(A.skin);aR.material.color.set(A.skin);tor.material.color.set(A.shirt);lL.material.color.set(A.pants);lR.material.color.set(A.pants);st.visible=A.stripe;
+[fc,hr].forEach(g=>{while(g.children.length)g.remove(g.children[0])});
+const k=0x111111,f=A.face;if(A.bt!=="roblox"){const sk2=M(A.skin),ns=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),sk2);ns.position.set(0,-.5,.42);fc.add(ns);[-.46,.46].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),sk2);e.scale.set(.4,1,.8);e.position.set(x,-.45,0);fc.add(e)});[-.2,.2].forEach(x=>fc.add(bx(.2,.04,.05,x,-.27,.4,A.hc)))}
+[-.2,.2].forEach(x=>fc.add(f==="gembira"?bx(.2,.05,.05,x,-.36,.44,k):f==="terkejut"?bx(.16,.24,.05,x,-.36,.44,k):bx(.12,.16,.05,x,-.38,.44,k)));
+if(f==="senyum")fc.add(bx(.36,.07,.05,0,-.64,.44,k),bx(.07,.07,.05,-.21,-.58,.44,k),bx(.07,.07,.05,.21,-.58,.44,k));
+else if(f==="gembira")fc.add(bx(.4,.2,.05,0,-.64,.44,k));
+else if(f==="terkejut")fc.add(bx(.16,.2,.05,0,-.64,.44,k));
+else fc.add(bx(.3,.05,.05,0,-.62,.44,k));
+const h=A.hs,c=A.hc;if(h!=="tiada"){hr.add(A.bt==="roblox"?bx(.98,.3,.98,0,-.05,0,c):dome(c));
+if(h==="spike")[-.3,0,.3].forEach(x=>hr.add(bx(.2,.4,.2,x,.3,0,c)));
+if(h==="panjang")hr.add(A.bt==="roblox"?bx(.98,.9,.2,0,-.45,-.4,c):(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.5,16,12),M(c));m.scale.set(.98,1.15,.45);m.position.set(0,-.55,-.36);return m})());
+if(h==="topi")hr.add(bx(.98,.08,.5,0,-.12,.6,c))}
+const a=A.ac;while(ex.children.length)ex.remove(ex.children[0]);pl.scale.setScalar(A.sz);
+if(a==="kucing")hr.add(bx(.25,.3,.2,-.3,.2,0,c||0x333333),bx(.25,.3,.2,.3,.2,0,c||0x333333));
+else if(a==="sihir"){const hat=new THREE.Mesh(new THREE.ConeGeometry(.7,1.4,8),M(0x6d28d9));hat.position.y=.7;hr.add(hat,bx(1.4,.08,1.4,0,.05,0,0x6d28d9))}
+else if(a==="cermin")fc.add(bx(.3,.22,.05,-.2,-.38,.47,0x222222),bx(.3,.22,.05,.2,-.38,.47,0x222222),bx(.1,.05,.05,0,-.36,.47,0x222222));
+else if(a==="jubah")ex.add(bx(1.2,1.6,.1,0,-.8,-.35,0xdc2626));
+else if(a==="sayap")ex.add(bx(.1,1.2,.8,-.5,-.6,-.45,0xffffff),bx(.1,1.2,.8,.5,-.6,-.45,0xffffff));holdW()}
+const hx=v=>"#"+v.toString(16).padStart(6,"0");
+const PR=[[{skin:0xe0ac69,hs:"pendek",hc:0x111111,face:"senyum",shirt:0xf2f2f2,pants:0x1e3a8a,stripe:false,ac:"tiada",sz:1},"🎒 Pelajar"],[{skin:0xffdbac,hs:"pendek",hc:0x111111,face:"selamba",shirt:0x212121,pants:0x212121,stripe:false,ac:"tiada",sz:1},"🥷 Ninja"],[{skin:0xffdbac,hs:"panjang",hc:0xe6c34a,face:"gembira",shirt:0xec4899,pants:0x8e24aa,stripe:false,ac:"sayap",sz:1},"👸 Puteri"],[{skin:0xe0ac69,hs:"panjang",hc:0xf2f2f2,face:"selamba",shirt:0x8e24aa,pants:0x212121,stripe:false,ac:"sihir",sz:1},"🧙 Penyihir"],[{skin:0x9ca3af,hs:"tiada",hc:0x333333,face:"terkejut",shirt:0x6b7280,pants:0x374151,stripe:true,ac:"cermin",sz:1},"🤖 Robot"],[{skin:0xf5cd2f,hs:"pendek",hc:0xfb8c00,face:"gembira",shirt:0xfb8c00,pants:0x92400e,stripe:false,ac:"kucing",sz:.85},"🐱 Kucing"],[{skin:0xc68642,hs:"spike",hc:0x111111,face:"selamba",shirt:0xe53935,pants:0x212121,stripe:false,ac:"jubah",sz:1.2},"🦸 Pahlawan"]];
+const RW=[["Watak","pre",PR],["Bentuk","bt",[["manusia","🧍 Manusia"],["roblox","🧱 Roblox"]]],["Warna kulit","skin",[0xf5cd2f,0xffdbac,0xe0ac69,0xc68642,0x8d5524]],["Gaya rambut","hs",[["tiada","Tiada"],["pendek","Pendek"],["spike","Spike"],["panjang","Panjang"],["topi","Topi"]]],["Warna rambut / topi","hc",[0x3b2417,0x111111,0xe6c34a,0xc0392b,0x2d6cdf,0xf2f2f2]],["Riak wajah","face",[["senyum","😊 Senyum"],["gembira","😄 Gembira"],["terkejut","😮 Terkejut"],["selamba","😐 Selamba"]]],["Warna baju","shirt",[0x2d6cdf,0xe53935,0x43a047,0xfb8c00,0x8e24aa,0xf2f2f2,0x212121]],["Corak baju","stripe",[[false,"Biasa"],[true,"Berjalur"]]],["Warna seluar","pants",[0x2e9b4f,0x1e3a8a,0x374151,0x92400e,0xf2f2f2]],["Aksesori","ac",[["tiada","Tiada"],["kucing","🐱 Telinga kucing"],["sihir","🧙 Topi sihir"],["cermin","🕶️ Cermin mata"],["jubah","🦸 Jubah"],["sayap","Sayap"]]],["Saiz","sz",[[.85,"Kecil"],[1,"Biasa"],[1.2,"Besar"]]]];
+function rp(){const sc=$("cbox").scrollTop,L=$("cl");L.innerHTML="";RW.forEach(([t,k,o])=>{const l=document.createElement("div");l.className="cl";l.textContent=t;const r=document.createElement("div");r.className="rw";
+o.forEach(v=>{const b=document.createElement("button"),a=Array.isArray(v),val=a?v[0]:v;if(a){b.className="ch";b.textContent=v[1]}else{b.className="sw";b.style.background=hx(v)}
+if(A[k]===val)b.classList.add("on");b.onclick=()=>{if(k==="pre")Object.assign(A,val);else A[k]=val;look();try{localStorage.setItem("dik3d",JSON.stringify(A))}catch(e){}rp()};r.appendChild(b)});L.append(l,r)});$("cbox").scrollTop=sc}
+$("cb").onclick=()=>{if(busy)return;$("pp").style.display="none";busy=true;cuOpen=true;$("cu").style.display="block";rp()};
+$("cd").onclick=()=>{busy=false;cuOpen=false;$("cu").style.display="none"};
+look();
+// input
+const keys={};addEventListener("keydown",e=>keys[e.key.toLowerCase()]=1);addEventListener("keyup",e=>keys[e.key.toLowerCase()]=0);
+let jx=0,jy=0,jid=null,yaw=0,drag=null;const joy=$("joy"),kn=$("knob");
+function jm(e){const r=joy.getBoundingClientRect();let dx=e.clientX-r.left-55,dy=e.clientY-r.top-55;const l=Math.hypot(dx,dy);if(l>45){dx=dx/l*45;dy=dy/l*45}kn.style.left=35+dx+"px";kn.style.top=35+dy+"px";jx=dx/45;jy=dy/45}
+joy.addEventListener("pointerdown",e=>{jid=e.pointerId;joy.setPointerCapture(jid);jm(e)});
+joy.addEventListener("pointermove",e=>{if(e.pointerId===jid)jm(e)});
+const je=e=>{if(e.pointerId===jid){jid=null;jx=jy=0;kn.style.left=kn.style.top="35px"}};joy.addEventListener("pointerup",je);joy.addEventListener("pointercancel",je);
+const cvs=R.domElement;cvs.addEventListener("pointerdown",e=>{drag=e.pointerId;cvs.setPointerCapture(drag)});
+cvs.addEventListener("pointermove",e=>{if(e.pointerId===drag)yaw-=e.movementX*.008});
+cvs.addEventListener("pointerup",()=>drag=null);cvs.addEventListener("pointercancel",()=>drag=null);
+cvs.addEventListener("wheel",e=>{zm=Math.max(.5,Math.min(2,zm*(1+e.deltaY*.001)))},{passive:true});
+let pd=0;cvs.addEventListener("touchmove",e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)zm=Math.max(.5,Math.min(2,zm*pd/d));pd=d}},{passive:true});cvs.addEventListener("touchend",()=>pd=0);
+function attack(k){if(busy||atk>0)return;ak=k;aT=k==="k"?.45:.3;atk=aT;dn=null;const fx=Math.sin(pl.rotation.y),fz=Math.cos(pl.rotation.y),dg=(k==="k"?2:1)+dmgB,rg=k==="k"?4.2:3.4;
+for(const s of sls){if(s.hp<=0)continue;const dx=s.g.position.x-pl.position.x,dz=s.g.position.z-pl.position.z,d=Math.hypot(dx,dz)||1;
+if(d<rg&&(dx*fx+dz*fz)/d>.2){s.hp-=dg;s.g.position.x+=dx/d*2;s.g.position.z+=dz/d*2;if(s.hp<=0){s.g.visible=false;s.rt=15;xp+=5;coin+=3;upd();msg("Slime dikalahkan! +5 XP, +3 🪙")}}}}
+function dance(t){const w=t/1000;
+if(dn==="tari"){const s=Math.sin(w*4);aL.rotation.z=-.9+s*.4;aR.rotation.z=.9-s*.4;tor.rotation.z=s*.12;lL.rotation.x=s*.3;lR.rotation.x=-s*.3}
+else if(dn==="break"){pl.rotation.y+=.2;const s=Math.sin(w*14);lL.rotation.x=s*1.3;lR.rotation.x=-s*1.3;aL.rotation.z=-1.4;aR.rotation.z=1.4;tor.rotation.x=.4}
+else if(dn==="gangnam"){const s=Math.sin(w*9);lL.rotation.x=s*.7;lR.rotation.x=-s*.7;aL.rotation.x=-1.1+s*.3;aR.rotation.x=-1.1-s*.3}
+else{const s=Math.sin(w*8);aL.rotation.x=-2.7+s*.4;aR.rotation.x=-2.7-s*.4;hd.rotation.x=s*.25;lL.rotation.x=lR.rotation.x=Math.abs(s)*.5}}
+function openShop(){busy=true;cur=null;$("zn").textContent="Kedai";$("q").textContent="Selamat datang! Kau ada 🪙 "+coin;$("fb").textContent="";$("x").textContent="Tutup";const bo=$("opts");bo.innerHTML="";
+[["Ubat (nyawa penuh)",10,()=>{hp=mh;updHp()}],["Pedang tajam (+1 kuasa serangan)",40,()=>dmgB++],["Kasut laju (+20% laju)",30,()=>spd*=1.2]].forEach(([t,c,f])=>{const b=document.createElement("button");b.className="o";b.textContent=t+" · 🪙"+c;b.onclick=()=>{if(coin<c){$("fb").textContent="Syiling tak cukup!";return}coin-=c;f();upd();$("fb").textContent="Dibeli! ✔";$("q").textContent="Kau ada 🪙 "+coin};bo.appendChild(b)});$("ov").style.display="flex"}
+const cbt={p:{t:0,s:-1},k:{t:0,s:-1}};
+function tap(k){const c=cbt[k],n=performance.now();c.s=n-c.t<650&&c.s>0?-1:1;c.t=n;attack(k,c.s)}
+function hold(id,k){const b=$(id);let tm=null,fired=false;b.onpointerdown=()=>{fired=false;tm=setTimeout(()=>{fired=true;tm=null;attack(k,1,true)},450)};
+b.onpointerup=()=>{const was=tm!==null;clearTimeout(tm);tm=null;if(was&&!fired)tap(k)};b.onpointercancel=b.onpointerleave=()=>{clearTimeout(tm);tm=null}}
+hold("ba","p");hold("bk","k");
+let sdx=1,sk=false,fxT=0;const fxM=new THREE.Mesh(new THREE.RingGeometry(.9,1,40),new THREE.MeshBasicMaterial({color:0xf59e0b,transparent:true,opacity:0,side:THREE.DoubleSide,fog:false}));fxM.rotation.x=-Math.PI/2;S.add(fxM);
+function attack(k,s2,skl){if(busy||atk>0)return;if(k==="p"&&INV.eq)return wattack(s2,skl);ak=k;sdx=s2||1;sk=!!skl;aT=skl?.6:k==="k"?.45:.3;atk=aT;dn=null;
+const fx=Math.sin(pl.rotation.y),fz=Math.cos(pl.rotation.y),dg=(skl?(k==="k"?4:3):(k==="k"?2:1))+dmgB+(L>4?1:0),rg=skl?6.5:k==="k"?4.2:3.4;
+if(skl){fxT=.45;fxM.material.color.set(k==="k"?0x22d3ee:0xf59e0b);fxM.position.set(pl.position.x,.15,pl.position.z)}
+for(const s of sls){if(s.hp<=0)continue;const dx=s.g.position.x-pl.position.x,dz=s.g.position.z-pl.position.z,d=Math.hypot(dx,dz)||1;
+if(d<rg&&(skl||(dx*fx+dz*fz)/d>.2)){s.hp-=dg;s.g.position.x+=dx/d*2.5;s.g.position.z+=dz/d*2.5;if(s.hp<=0){s.g.visible=false;s.rt=15;xp+=5;coin+=3;upd();msg("Slime dikalahkan! +5 XP, +3 🪙")}}}}
+const MU=[{b:392,s:[0,2,4,7,9],t:"sine",d:2.4,v:.07},{b:330,s:[0,2,3,7,8],t:"triangle",d:1.8,v:.09},{b:784,s:[0,2,4,7,9],t:"sine",d:3,v:.05},{b:262,s:[0,3,5,7,10],t:"sine",d:3,v:.06},{b:220,s:[0,1,4,5,7,8,10],t:"sawtooth",d:1.5,v:.035,lp:900},{b:196,s:[0,3,5,7,10],t:"triangle",d:2.2,v:.09},{b:523,s:[0,2,4,5,7,9,11],t:"sine",d:2.6,v:.06},{b:587,s:[0,2,4,7,9],t:"triangle",d:1.2,v:.1}];
+let ac=null,mute=false,mi=3,tk=0;
+function tn(fr,ty,d,v,lp){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),t=ac.currentTime;o.type=ty;o.frequency.value=fr;f.type="lowpass";f.frequency.value=lp||2400;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f);f.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.1)}
+addEventListener("pointerdown",()=>{if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(ac&&ac.state==="suspended")ac.resume()});
+$("mu").onclick=()=>{mute=!mute;$("mu").textContent=mute?"🔇":"🔊"};
+setInterval(()=>{if(!ac||mute||document.hidden)return;let z=0,nd=1e9;V.forEach((v,i)=>{const d=Math.hypot(v.x-pl.position.x,v.z-pl.position.z);if(d<nd){nd=d;z=i}});const m=MU[z],q=m.s.length;tk++;
+if(Math.random()<.85){mi=Math.max(0,Math.min(q*2-1,mi+Math.floor(Math.random()*5)-2));tn(m.b*Math.pow(2,(m.s[mi%q]+12*Math.floor(mi/q))/12),m.t,m.d,m.v,m.lp)}
+if(tk%4===0)tn(m.b/2,"sine",4,.05,600)},1300);
+function dance(t,dt){const w=t/1000,s=Math.sin,k=Math.min(1,dt*7),H=A.bt==="roblox"?3.4:4;let tx=0,ty=0,tz=0,sp=0,px=0,by=null;
+[lL,lR,aL,aR,tor,hd].forEach(m=>m.rotation.set(0,0,0));
+if(dn==="break"){const p=w%12;
+if(p<4){const q=s(w*8);lL.rotation.set(q*.8,0,-.15);lR.rotation.set(-q*.8,0,.15);aL.rotation.set(-q,0,-.3);aR.rotation.set(q,0,.3);tor.rotation.y=q*.5;hd.rotation.x=Math.abs(q)*.2;by=-Math.abs(q)*.2}
+else if(p<8){const q=s(w*10);tx=-1.5;ty=.45;tz=H/2;sp=6;lL.rotation.set(q*.5,0,-.7+q*.25);lR.rotation.set(-q*.5,0,.7-q*.25);aL.rotation.z=-1.2;aR.rotation.z=1.2}
+else{tx=Math.PI;ty=H;sp=p<11?10:0;lL.rotation.set(.3,0,p<11?-.5:-.9);lR.rotation.set(0,0,p<11?.5:.2);aL.rotation.z=-1.3;aR.rotation.z=1.3}}
+else if(dn==="gangnam"){const q=s(w*9),u=Math.max(0,q),v=Math.max(0,-q);by=Math.abs(q)*.3;lL.rotation.x=-u*1.1;lR.rotation.x=-v*1.1;tor.rotation.set(.1,q*.15,0);
+if(w%8<4){aL.rotation.set(-1+q*.2,0,.3);aR.rotation.set(-1-q*.2,0,-.3)}else{aR.rotation.set(-2.8,0,s(w*11)*.6);aL.rotation.set(-.6,0,.2)}}
+else if(dn==="zapin"){const q=s(w*10),r=s(w*2.5),f=Math.floor(w/4)%2,ao=f?aL:aR,ai=f?aR:aL,sg2=f?-1:1;lL.rotation.set(q*.45,0,-.08);lR.rotation.set(-q*.45,0,.08);by=-.1+Math.abs(q)*.08;px=r*.5;tor.rotation.set(.18,r*.4,r*.1);hd.rotation.z=r*.15;
+ao.rotation.set(-.4,0,sg2*(1.2+s(w*5)*.35));ai.rotation.set(-1.15,0,sg2*(.35+s(w*5+1)*.2))}
+else{const q=s(w*8),n=Math.floor(w*2)%2?1:-1;by=Math.abs(q)*.3;aL.rotation.set(-2.6+n*q*.5,0,-.2);aR.rotation.set(-2.6-n*q*.5,0,.2);hd.rotation.x=q*.25;lL.rotation.x=lR.rotation.x=Math.abs(q)*.4;tor.rotation.x=-.08}
+bdy.rotation.x+=(tx-bdy.rotation.x)*k;bdy.position.y+=(ty-bdy.position.y)*k;bdy.position.z+=(tz-bdy.position.z)*k;bdy.position.x+=(px-bdy.position.x)*k;
+if(sp)bdy.rotation.y+=sp*dt;else bdy.rotation.y-=(((bdy.rotation.y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI)*k;if(by!==null)bdy.position.y=by}
+const mm=$("mm"),mc=mm.getContext("2d");let fr=0;mm.onclick=()=>mm.classList.toggle("big");
+function drawMap(){const W=mm.width,H=mm.height,sc=W/600,big=mm.classList.contains("big"),X=x=>(x+280)*sc,Y=z=>(z+345)*sc+(H-535*sc)/2;
+mc.fillStyle="#7cc46a";mc.fillRect(0,0,W,H);mc.strokeStyle="#d9c28a";mc.lineWidth=big?8:16;mc.beginPath();V.forEach((v,i)=>{i?mc.lineTo(X(v.x),Y(v.z)):mc.moveTo(X(v.x),Y(v.z))});mc.stroke();
+V.forEach((v,i)=>{const n=orbs.filter(o=>!o.done&&o.zi===i).length;mc.beginPath();mc.arc(X(v.x),Y(v.z),big?14:30,0,7);mc.fillStyle="#"+TH[i].g.toString(16).padStart(6,"0");mc.fill();mc.lineWidth=big?3:8;mc.strokeStyle=n?"#dc2626":"#16a34a";mc.stroke();
+if(big){mc.fillStyle="#111";mc.font="bold 15px system-ui";mc.textAlign="center";mc.fillText(TN[i]+(n?" ("+n+")":" ✔"),X(v.x),Y(v.z)-20)}});
+mc.save();mc.translate(X(pl.position.x),Y(pl.position.z));mc.rotate(Math.PI-pl.rotation.y);mc.scale(big?1.3:3.4,big?1.3:3.4);mc.fillStyle="#2563eb";mc.strokeStyle="#fff";mc.lineWidth=2;mc.beginPath();mc.moveTo(0,-11);mc.lineTo(8,9);mc.lineTo(-8,9);mc.closePath();mc.fill();mc.stroke();mc.restore()}
+const ST=TN.map(()=>({r:0,w:0})),WR=new Set(),SK="dnst3",qk=o=>o.zi+"-"+(o.boss?5:Z[o.zi].q.indexOf(o.q));
+function save(){try{localStorage.setItem(SK,JSON.stringify({d:orbs.map(o=>o.done?1:0),xp,coin,L,mh,dmgB,spd,ST,w:[...WR],inv:INV,x:pl.position.x,z:pl.position.z}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(SK)||"null");if(!s)return;
+s.d.forEach((v,i)=>{const o=orbs[i];if(v&&o){o.done=true;S.remove(o.g);done++}});
+V.forEach((v,i)=>{if(!orbs.some(o=>o.zi===i&&!o.boss&&!o.done)){const b=orbs.find(o=>o.zi===i&&o.boss);if(!b.done){b.hid=false;b.g.visible=true}}});
+xp=s.xp||0;coin=s.coin||0;L=s.L||1;mh=s.mh||5;hp=mh;dmgB=s.dmgB||0;spd=s.spd||1;(s.ST||[]).forEach((a,i)=>{if(ST[i])Object.assign(ST[i],a)});(s.w||[]).forEach(k=>WR.add(k));if(s.inv)Object.assign(INV,s.inv);if(s.x!=null){pl.position.x=s.x;pl.position.z=s.z}}catch(e){}}
+setInterval(save,5000);
+function qOf(k){const p=k.split("-");return +p[1]===5?BQ[+p[0]]:Z[+p[0]].q[+p[1]]}
+function revNext(){const k=[...WR][0];if(!k){close();return}const q=qOf(k);$("zn").textContent="Ulang kaji · "+Z[+k.split("-")[0]].n;$("q").textContent=q[0];$("fb").textContent="Tinggal "+WR.size+" soalan";const bo=$("opts");bo.innerHTML="";
+q[1].forEach((t,i)=>{const b=document.createElement("button");b.className="o";b.textContent=t;b.onclick=()=>{if(i===q[2]){b.classList.add("ok");WR.delete(k);coin+=3;upd();$("fb").textContent="Betul! +3 🪙";setTimeout(revNext,800)}else{b.classList.add("no");b.disabled=true;$("fb").textContent="Cuba lagi!"}};bo.appendChild(b)})}
+function report(){$("pp").style.display="none";busy=true;cur=null;$("zn").textContent="Laporan belajar";const T=ST.map((a,i)=>({i,n:a.r+a.w,p:a.r+a.w?a.r/(a.r+a.w):null})),wk=T.filter(t=>t.p!==null).sort((a,b)=>a.p-b.p)[0];
+$("q").textContent=wk?"Topik paling lemah: "+Z[wk.i].n+" ("+Math.round(wk.p*100)+"%)":"Belum ada data. Jawab soalan dulu!";$("fb").textContent="Soalan salah menunggu ulang kaji: "+WR.size;$("x").textContent="Tutup";
+const bo=$("opts");bo.innerHTML="";T.forEach(t=>{const b=document.createElement("div");b.className="o";b.style.cssText="margin-bottom:6px;padding:8px 12px";b.textContent=Z[t.i].n+": "+(t.p===null?"-":Math.round(t.p*100)+"% ("+ST[t.i].r+"/"+t.n+")")+(wk&&wk.i===t.i?" ⚠️":"");bo.appendChild(b)});
+if(WR.size){const b=document.createElement("button");b.className="o";b.textContent="🔁 Ulang soalan salah ("+WR.size+")";b.onclick=revNext;bo.appendChild(b)}$("ov").style.display="flex"}
+$("rp").onclick=()=>{if(!busy)report()};
+let rsT=null;$("rs").onclick=()=>{const b=$("rs");if(rsT){try{localStorage.removeItem(SK)}catch(e){}location.reload();return}b.textContent="Tekan lagi untuk padam semua";rsT=setTimeout(()=>{rsT=null;b.textContent="🗑️ Set semula"},3000)};
+function setSky(f){const tw=Math.max(0,1-Math.abs(f-.4)*3.5)*.6,m=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),top=m([8,12,40],[79,159,232],f),hz=m(m([27,36,71],[207,232,255],f),[255,150,90],tw),c=a=>"rgb("+a.map(Math.round)+")",g=skyX.createLinearGradient(0,0,0,256);g.addColorStop(0,c(top));g.addColorStop(.5,c(hz));g.addColorStop(1,c(hz));skyX.fillStyle=g;skyX.fillRect(0,0,2,256);skyT.needsUpdate=true;S.fog.color.setRGB(hz[0]/255,hz[1]/255,hz[2]/255)}
+const WP=new THREE.Points(new THREE.BufferGeometry().setAttribute("position",new THREE.BufferAttribute(new Float32Array(1500),3)),new THREE.PointsMaterial({color:0xffffff,size:.18,transparent:true,opacity:.85,fog:false}));
+{const a=WP.geometry.attributes.position.array;for(let i=0;i<500;i++){a[i*3]=(Math.random()-.5)*50;a[i*3+1]=Math.random()*30;a[i*3+2]=(Math.random()-.5)*50}}WP.frustumCulled=false;WP.visible=false;S.add(WP);let wxm=0;
+function env(t,dt){pw-=dt;spT-=dt;projUpd(dt);bossMove(t,dt);const a=1.1+t/1000/360*6.283,sy=Math.sin(a),f=Math.max(0,Math.min(1,sy*1.6+.4));if((fr&15)===0)setSky(f);hl.intensity=.3+.7*f;dl.intensity=.12+.9*f;
+dl.position.set(pl.position.x+Math.cos(a)*40,25+Math.max(0,sy)*30,pl.position.z+20);dl.target.position.set(pl.position.x,0,pl.position.z);dl.target.updateMatrixWorld();
+let z=0,nd=1e9;V.forEach((v,i)=>{const d=Math.hypot(v.x-pl.position.x,v.z-pl.position.z);if(d<nd){nd=d;z=i}});const w=nd<90?(z===2?1:z===3||z===6?2:0):0;
+if(w!==wxm){wxm=w;WP.visible=w>0;WP.material.color.set(w===2?0x9ec5ff:0xffffff);WP.material.size=w===2?.12:.2}
+if(w){WP.position.set(pl.position.x,0,pl.position.z);const p=WP.geometry.attributes.position,ar=p.array,sp=w===2?30:3.5;for(let i=0;i<500;i++){ar[i*3+1]-=sp*dt;if(w===1)ar[i*3]+=Math.sin(t/900+i)*.4*dt;if(ar[i*3+1]<0)ar[i*3+1]+=30}p.needsUpdate=true}}
+const WD={pedang:{n:'Pedang',e:'🗡️',c:40,d:2,r:3.8,k:'m'},tombak:{n:'Tombak',e:'🔱',c:55,d:2,r:5.5,k:'m'},pisau:{n:'Pisau',e:'🔪',c:25,d:1,r:2.8,k:'m'},tekpi:{n:'Tekpi',e:'⚔️',c:35,d:1,r:3.2,k:'m'},panah:{n:'Panah',e:'🏹',c:50,d:2,r:0,k:'r'},pistol:{n:'Pistol',e:'🔫',c:80,d:3,r:0,k:'r'}};
+const heal=n=>{hp=Math.min(mh,hp+n);updHp()};
+const IT={nasi:{n:'Nasi Lemak',e:'🍛',c:8,f:()=>heal(2)},roti:{n:'Roti Canai',e:'🥞',c:5,f:()=>heal(1)},ubat:{n:'Ubat Penuh',e:'🧪',c:15,f:()=>heal(99)},pk:{n:'Potion Kuasa (60s)',e:'💪',c:25,f:()=>{pw=60}},pl:{n:'Potion Laju (60s)',e:'⚡',c:20,f:()=>{spT=60}}};
+const PRJ=[];
+function hitS(s,dg,dx,dz,d){s.hp-=dg;s.g.position.x+=dx/d*2.5;s.g.position.z+=dz/d*2.5;if(s.hp<=0){s.g.visible=false;s.rt=15;xp+=5;coin+=3;upd();msg('Slime dikalahkan! +5 XP, +3 🪙')}}
+function shoot(k,dg,sp){const ar=k==='panah',m=bx(ar?.06:.1,ar?.06:.1,ar?.9:.25,0,0,0,ar?0x8b5a2b:0xfacc15),a=pl.rotation.y+sp,v=ar?28:45;m.rotation.y=a;m.position.set(pl.position.x+Math.sin(a)*1.2,pl.position.y+2.8,pl.position.z+Math.cos(a)*1.2);S.add(m);PRJ.push({m,vx:Math.sin(a)*v,vz:Math.cos(a)*v,dg,life:ar?1:.8})}
+function projUpd(dt){for(let i=PRJ.length-1;i>=0;i--){const p=PRJ[i];p.m.position.x+=p.vx*dt;p.m.position.z+=p.vz*dt;p.life-=dt;let hit=p.life<=0;if(!hit)for(const s of sls){if(s.hp<=0)continue;if(Math.hypot(s.g.position.x-p.m.position.x,s.g.position.z-p.m.position.z)<1.3){hitS(s,p.dg,p.vx,p.vz,Math.hypot(p.vx,p.vz));hit=true;break}}if(hit){S.remove(p.m);PRJ.splice(i,1)}}}
+function wattack(s2,skl){const k=INV.eq,W=WD[k];ak='w';sdx=s2||1;sk=!!skl;spn=!!skl&&(k==='pedang'||k==='tekpi');wmv=skl?2:s2<0?1:0;aT=skl?.7:.35;atk=aT;dn=null;
+const dg=W.d+dmgB+(L>4?1:0)+(skl?2:0)+(pw>0?1:0);
+if(W.k==='r'){const n=skl?(k==='pistol'?5:3):1;for(let i=0;i<n;i++)setTimeout(()=>shoot(k,dg,n>1&&k==='panah'?(i-1)*.15:0),i*90);return}
+if(skl){fxT=.45;fxM.material.color.set(0xa78bfa);fxM.position.set(pl.position.x,.15,pl.position.z)}
+const fx=Math.sin(pl.rotation.y),fz=Math.cos(pl.rotation.y),rg=skl?(k==='tombak'?8:5.5):W.r,all=skl&&k!=='tombak';
+for(const s of sls){if(s.hp<=0)continue;const dx=s.g.position.x-pl.position.x,dz=s.g.position.z-pl.position.z,d=Math.hypot(dx,dz)||1;if(d<rg&&(all||(dx*fx+dz*fz)/d>.2))hitS(s,dg,dx,dz,d)}}
+function wpose(pr,dt){const k=INV.eq,t=wmv,s=Math.sin(pr*Math.PI),F=-1.5;
+if(k==='pedang'){if(t===0){aR.rotation.x=-2.8+pr*3.2;tor.rotation.x=.25*s}else if(t===1){aR.rotation.set(F,0,1.2-pr*2.4);tor.rotation.y=-.6+pr*1.2}else aR.rotation.set(F,0,0)}
+else if(k==='tombak'){aR.rotation.x=-1.5;if(t===0)bdy.position.z=s*1.2;else if(t===1)tor.rotation.y=-.9+pr*1.8;else if(pr<.6){pl.position.x+=Math.sin(pl.rotation.y)*14*dt;pl.position.z+=Math.cos(pl.rotation.y)*14*dt;col()}}
+else if(k==='pisau'){if(t===0)aR.rotation.x=-1.4*s;else if(t===1)aL.rotation.set(-1.2,0,.8-pr*1.6);else{const q=Math.abs(Math.sin(pr*18));aR.rotation.x=-1.4*q;aL.rotation.x=-1.4*(1-q)}}
+else if(k==='tekpi'){if(t===0)aR.rotation.x=F*s;else if(t===1)aL.rotation.x=F*s;else aR.rotation.x=aL.rotation.x=F}
+else if(k==='panah'){aL.rotation.x=F;aR.rotation.set(-1.3,0,-.6*(1-s))}
+else{aR.rotation.x=F-(pr<.25?pr:0);tor.rotation.y=.2}}
+function holdW(){[aL,aR].forEach(a=>{(a.userData.w||[]).forEach(x=>a.remove(x));a.userData.w=[]});const k=INV.eq;if(!k)return;const hy=-(A.bt==='roblox'?1.1:1.4),C1=0xdfe6ee,BR=0x7a5230;
+const mk=(a,rx,l)=>{const g=new THREE.Group();l.forEach(p=>g.add(bx(...p)));g.position.y=hy;g.rotation.x=rx;a.add(g);a.userData.w.push(g)};
+if(k==='pedang')mk(aR,-.5,[[.1,.35,.1,0,-.1,0,BR],[.5,.08,.14,0,-.3,0,0xb8860b],[.1,1.6,.04,0,-1.15,0,C1]]);
+else if(k==='tombak')mk(aR,-1.1,[[.07,3.2,.07,0,-1.2,0,BR],[.14,.45,.14,0,-2.95,0,C1]]);
+else if(k==='pisau')mk(aR,-.6,[[.08,.3,.08,0,-.05,0,0x333333],[.07,.5,.02,0,-.45,0,C1]]);
+else if(k==='tekpi')[aL,aR].forEach(a=>mk(a,-.8,[[.05,.8,.05,0,-.4,0,C1],[.05,.35,.05,-.14,-.25,0,C1],[.05,.35,.05,.14,-.25,0,C1],[.07,.2,.07,0,0,0,BR]]));
+else if(k==='panah')mk(aL,.9,[[.07,.3,.07,0,0,0,BR],[.05,.5,.05,0,.35,.1,BR],[.05,.5,.05,0,-.35,.1,BR],[.01,1.1,.01,0,0,-.12,0xffffff]]);
+else mk(aR,-.9,[[.1,.3,.1,0,-.1,0,0x222222],[.09,.5,.12,0,-.35,0,0x555555]])}
+let shT=0,bgT=0;
+function tabs(arr,cur2,fn){const bo=$('opts');bo.innerHTML='';const row=document.createElement('div');row.className='rw';row.style.marginBottom='10px';arr.forEach((t,i)=>{const b=document.createElement('button');b.className='ch'+(i===cur2?' on':'');b.textContent=t;b.onclick=()=>fn(i);row.appendChild(b)});bo.appendChild(row);return(t,f,dis)=>{const b=document.createElement('button');b.className='o';b.textContent=t;b.disabled=!!dis;if(f)b.onclick=f;bo.appendChild(b)}}
+function openShop(){busy=true;cur=null;$('zn').textContent='Kedai';$('x').textContent='Tutup';shopR()}
+function shopR(msg2){const add=tabs(['🗡️ Senjata','🍛 Makanan & Potion'],shT,i=>{shT=i;shopR()});$('q').textContent='Kau ada 🪙 '+coin;$('fb').textContent=msg2||'';
+(shT?Object.entries(IT).map(([k,v])=>[v.e+' '+v.n,v.c,()=>{INV.it[k]=(INV.it[k]||0)+1},0]):Object.entries(WD).map(([k,v])=>[v.e+' '+v.n,v.c,()=>{INV.w[k]=true},INV.w[k]])).forEach(([t,c,f,own])=>add(own?t+' ✔ dimiliki':t+' · 🪙'+c,()=>{if(coin<c){$('fb').textContent='Syiling tak cukup!';return}coin-=c;f();upd();shopR('Dibeli! ✔')},own));$('ov').style.display='flex'}
+function openBag(){if(busy)return;$('pp').style.display='none';busy=true;cur=null;$('zn').textContent='Beg';$('x').textContent='Tutup';bagR()}
+function bagR(){const add=tabs(['🗡️ Senjata','🍎 Barang','📦 Lain','📝 Nota','❓ Cara main'],bgT,i=>{bgT=i;bagR()});$('fb').textContent='';
+if(bgT===0){$('q').textContent='👊: 1x serangan 1, 2x serangan 2, tahan = skill';add('✋ Tangan kosong'+(INV.eq?'':' ✔'),()=>{INV.eq=null;holdW();save();bagR()});Object.entries(WD).forEach(([k,v])=>add(INV.w[k]?v.e+' '+v.n+(INV.eq===k?' ✔':''):'🔒 '+v.n+' (beli di kedai)',INV.w[k]?()=>{INV.eq=k;holdW();save();bagR()}:null,!INV.w[k]))}
+else if(bgT===1){$('q').textContent='Barang kau';let any=false;Object.entries(IT).forEach(([k,v])=>{const n=INV.it[k]||0;if(n){any=true;add(v.e+' '+v.n+' ×'+n+' — guna',()=>{INV.it[k]--;v.f();upd();bagR();msg(v.n+' digunakan')})}});if(!any)add('Beg kosong. Beli di kedai.',null,1)}
+else if(bgT===4){$('q').textContent='Cara bermain';['Gerak: joystick di kiri skrin (atau W A S D).','Dekati NPC bertanda ! untuk jawab soalan. Jawapan betul beri XP dan syiling.','Jawab semua NPC dalam satu kampung supaya bos muncul di tengah kampung. Bos akan lari, kejar dia dan jawab soalan sukar.','Jawapan salah: tip muncul dan soalan masuk Ulang soalan salah (butang profil di atas kanan, kemudian Laporan topik).','Butang tumbuk dan sepak: tekan 1x serangan pertama, 2x serangan kedua, tahan untuk skill. Butang anak panah untuk lompat.','Slime di luar kampung memberi syiling bila dikalahkan, tetapi mereka menyerang kau.','Beg: pilih senjata, guna makanan dan potion, baca nota. KEDAI ada di setiap kampung.','Profil atas kanan: Gaya watak, laporan topik, bunyi dan set semula.'].forEach(t=>add(t,null,1))}
+else if(bgT===3){$('q').textContent='Nota ringkas';NTA.forEach((n,i)=>add(Z[i].n+': '+n.join(' • '),null,1));add('Ringkasan petikan Sepak Manggis (rujuk Buku Teks BM Tingkatan 3, Tema 9, ms 107): '+PAS,null,1);add('Peta minda ms 106: pengenalan, memulakan permainan, punca pengabaian, kepentingan dan usaha pemeliharaan.',null,1)}
+else{$('q').textContent=pn+' · Lv '+L;['⭐ XP: '+xp,'🪙 Syiling: '+coin,'❤️ Nyawa: '+hp+'/'+mh,'⚔️ Kuasa serang: +'+(dmgB+(L>4?1:0)),'🔁 Soalan salah: '+WR.size].forEach(t=>add(t,null,1))}$('ov').style.display='flex'}
+$('bg').onpointerdown=openBag;
+function bossMove(t,dt){if(busy)return;for(const o of orbs){if(!o.boss||o.done||o.hid)continue;const c=V[o.zi],px=pl.position.x-o.x,pz=pl.position.z-o.z,d=Math.hypot(px,pz)||1;let run=d<14;
+if(run){let ax=-px/d,az=-pz/d;const cx=o.x-c.x,cz=o.z-c.z,r=Math.hypot(cx,cz)||1;if(r>24){const tx=-cz/r,tz=cx/r,s=(ax*tx+az*tz)>=0?1:-1;ax=ax*.3+tx*s*.9-cx/r*.4;az=az*.3+tz*s*.9-cz/r*.4}const sp=d<6?7:5,l=Math.hypot(ax,az)||1;o.x+=ax/l*sp*dt;o.z+=az/l*sp*dt}
+const dx=o.x-c.x,dz=o.z-c.z,rr=Math.hypot(dx,dz);if(rr>32){o.x=c.x+dx/rr*32;o.z=c.z+dz/rr*32}
+for(const b of blk){const bx2=o.x-b.x,bz2=o.z-b.z,ox=b.w+1.4-Math.abs(bx2),oz=b.d+1.4-Math.abs(bz2);if(ox>0&&oz>0){if(ox<oz)o.x+=Math.sign(bx2||1)*ox;else o.z+=Math.sign(bz2||1)*oz}}
+o.g.position.set(o.x,run?Math.abs(Math.sin(t/110))*.35:0,o.z)}}
+$("pf").onclick=()=>{const p=$("pp");p.style.display=p.style.display==="flex"?"none":"flex"};
+const NM=["Kampung Melayu","Kampung Jepun","Kampung Musim Sejuk","Bandar Moden","Kampung Mesir","Kampung Musim Luruh","Kampung Eropah","Kampung Musim Bunga"];let inV=-1,bt2=null;
+function banner(a,b){const e=$("wb");$("w1").textContent=a;$("w2").textContent=b;e.style.opacity=1;clearTimeout(bt2);bt2=setTimeout(()=>e.style.opacity=0,3200)}
+function bn(i,d){if($("nm").style.display==="flex")return;if(d<45&&inV!==i){inV=i;banner("Selamat datang ke "+NM[i],Z[i].n+" · "+orbs.filter(o=>!o.done&&o.zi===i).length+" soalan menanti")}else if(d>58&&inV>=0){banner("Meninggalkan "+NM[inV],"Ikut jalan ke kawasan seterusnya");inV=-1}}
+$("bd").onpointerdown=()=>{if(busy)return;const m=$("dm");m.style.display=m.style.display==="flex"?"none":"flex"};
+document.querySelectorAll("#dm button").forEach(b=>b.onclick=()=>{dn=b.dataset.d;$("dm").style.display="none"});$("bj").onpointerdown=()=>jmp=true;addEventListener("keydown",e=>{if(e.key==="f"||e.key==="F")tap("p");if(e.key==="g"||e.key==="G")tap("k")});
+// quiz
+let xp=0,done=0,busy=false,cur=null;
+const upd=()=>{$("xp").textContent="⭐ "+xp+" XP · 🪙 "+coin;$("pg").textContent=GRP>=0?orbs.filter(o=>o.zi===GRP&&o.done).length+"/6":done+"/48";const L2=1+Math.floor(xp/60);if(L2>L){L=L2;mh=Math.min(10,4+L);hp=mh;updHp();msg("🎉 Naik level "+L+"! Nyawa penuh.")}$("lv").textContent=pn+" · Lv "+L;save()};
+function open(o){busy=true;cur=o;$("zn").textContent=Z[o.zi].n;$("q").textContent=o.q[0];$("fb").textContent="";$("x").textContent="Tutup";const bx=$("opts");bx.innerHTML="";
+o.q[1].forEach((t,i)=>{const b=document.createElement("button");b.className="o";b.textContent=t;b.onclick=()=>{if(o.done)return;
+if(i===o.q[2]){b.classList.add("ok");o.done=true;S.remove(o.g);done++;ST[o.zi].r++;const bs=o.boss?50:10;xp+=bs;coin+=o.boss?30:5;$("fb").textContent="Betul! +"+bs+" XP 🎉";upd();if(!o.boss&&!orbs.some(x=>x.zi===o.zi&&!x.boss&&!x.done)){const bo=orbs.find(x=>x.zi===o.zi&&x.boss);bo.hid=false;bo.g.visible=true;msg("Bos kampung muncul di tengah plaza!")}setTimeout(close,900)}else{b.classList.add("no");b.disabled=true;$("fb").textContent=o.boss?"Salah! Bos menyerang (-1 ❤️)":"Cuba lagi!";if(o.boss)hurt(1);ST[o.zi].w++;WR.add(qk(o))}};bx.appendChild(b)});$("ov").style.display="flex"}
+function close(){$("ov").style.display="none";busy=false;if(cur&&!cur.done)cur.cool=true;cur=null;
+if(done===48&&!$("x").dataset.w){$("x").dataset.w=1;$("zn").textContent="Tamat";$("q").textContent="Tahniah! 🏆 Semua soalan BM Tingkatan 3 dijawab dengan "+xp+" XP.";$("opts").innerHTML="";$("fb").textContent="";$("x").textContent="Terus meneroka";$("ov").style.display="flex"}}
+$("x").onclick=close;
+const NTA=[['Frasa nama berinti kata nama. Contoh: bola sepak raga.','Penerang melengkapkan inti, contoh: kawasan lapang.','Tanya: siapa atau apa?'],['Frasa kerja berinti kata kerja. Contoh: mempererat silaturahim.','Boleh ada kata bantu: sedang, akan.'],['Frasa adjektif berinti kata sifat. Contoh: amat terkenal.','Kata penguat: amat, sangat, agak, paling.','Boleh digabung: unik lagi menarik.'],['Frasa sendi nama bermula dengan kata sendi nama diikuti frasa nama.','Contoh: di kawasan lapang, dalam majlis keramaian, ke arah bekas, pada masa lapang.'],['Sepak manggis: bola sepak raga disepak ke arah bekas yang digantung tinggi. Dimainkan di Sabah, suku kaum Bajau, Kota Belud.','Sistem undian: Lat Ta Li Lat Tham Plom, Wan Tu Zum, cabut lidi, lambung duit syiling.'],['Ayat gramatis: ada subjek dan predikat serta susunan kata yang betul.','Pasif: dimainkan oleh ...','Gunakan kata hubung dan kata sendi nama dengan tepat.'],['Pidato: pembukaan, isi utama (idea dan huraian), penutup.','Punca pengabaian: ketiadaan kawasan lapang, teknologi, kesuntukan masa.','Kepentingan: melestarikan warisan, mempererat silaturahim.'],['Sebut dengan betul dan jelas (sebutan baku).','Intonasi: ubah nada untuk menekankan isi penting.','Jeda: berhenti seketika pada tanda koma.']];
+for(let i=0;i<6;i++)NTA[i]=['Pilih hujah yang menyokong pendirian dan berkaitan isu.','Struktur pidato: pembukaan, isi utama (3 idea), penutup.','Frasa: nama (permainan tradisional), kerja (melestarikan warisan), adjektif (amat terkenal), sendi nama (dalam majlis keramaian).','Sebut dengan betul dan jelas. Gunakan jeda dan penekanan.'];
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ms-MY';u.rate=.9;speechSynthesis.speak(u)}
+function ask(q,okF,badF){$('q').textContent=(q[4]?'Tekan Dengar pidato, kemudian jawab soalan.\n\n':q[3]?'“'+q[3]+'”\n\n':'')+q[0]+(Array.isArray(q[2])?'\n(Pilih semua jawapan yang betul)':'');$('fb').textContent='';$('x').textContent='Tutup';const bo=$('opts');bo.innerHTML='';const multi=Array.isArray(q[2]),sel=new Set();let fin=false;
+q[1].forEach((t,i)=>{const b=document.createElement('button');b.className='o';b.textContent=t;b.onclick=()=>{if(fin)return;if(multi){if(sel.has(i)){sel.delete(i);b.classList.remove('sel')}else{sel.add(i);b.classList.add('sel')}return}
+if(i===q[2]){fin=true;b.classList.add('ok');okF()}else{b.classList.add('no');b.disabled=true;badF()}};bo.appendChild(b)});
+if(multi){const c=document.createElement('button');c.className='ch on';c.textContent='Semak jawapan';c.onclick=()=>{if(fin)return;if(sel.size===q[2].length&&q[2].every(i=>sel.has(i))){fin=true;okF()}else{badF();sel.clear();bo.querySelectorAll('.o').forEach(x=>x.classList.remove('sel'))}};bo.appendChild(c)}
+if(q[4]){const s=document.createElement('button');s.className='ch on';s.textContent='▶ Dengar pidato';s.onclick=()=>say(q[3]);const s2=document.createElement('button');s2.className='ch';s2.textContent='Tunjuk teks';s2.onclick=()=>{$('q').textContent+='\n\n“'+q[3]+'”'};const r=document.createElement('div');r.className='rw';r.append(s,s2);bo.insertBefore(r,bo.firstChild)}
+$('ov').style.display='flex'}
+function open(o){busy=true;cur=o;$('zn').textContent=Z[o.zi].n;
+ask(o.q,()=>{o.done=true;S.remove(o.g);done++;ST[o.zi].r++;const bs=o.boss?50:10;xp+=bs;coin+=o.boss?30:5;$('fb').textContent='Betul! +'+bs+' XP 🎉';upd();if(!o.boss&&!orbs.some(x=>x.zi===o.zi&&!x.boss&&!x.done)){const bo=orbs.find(x=>x.zi===o.zi&&x.boss);bo.hid=false;bo.g.visible=true;msg('Bos kampung muncul di tengah plaza!')}setTimeout(close,900)},
+()=>{$('fb').textContent=o.boss?'Salah! Bos menyerang (-1 ❤️)':'Cuba lagi! 💡 '+NTA[o.zi][0];if(o.boss)hurt(1);ST[o.zi].w++;WR.add(qk(o))})}
+function revNext(){const k=[...WR][0];if(!k){close();return}const zi=+k.split('-')[0];$('zn').textContent='Ulang kaji · '+Z[zi].n;
+ask(qOf(k),()=>{WR.delete(k);coin+=3;upd();$('fb').textContent='Betul! +3 🪙';setTimeout(revNext,800)},()=>{$('fb').textContent='Cuba lagi! 💡 '+NTA[zi][0]})}
+let pn="Pemain",nsp=null,GRP=-1;
+function setName(n){pn=(n||"").trim().slice(0,12)||"Pemain";if(nsp)pl.remove(nsp);nsp=new THREE.Group();const na=spr(pn,"#ffd93d",1.1);na.position.y=5.05;const nb2=spr("▼","#ffd93d",.35);nb2.position.y=4.7;nsp.add(na,nb2);pl.add(nsp);try{localStorage.setItem("dnama",pn)}catch(e){}upd()}
+$("go").onclick=()=>{setName($("ni").value);GRP=+$("gs").value;if(GRP>=0)pl.position.set(V[GRP].x,0,V[GRP].z+8);$("nm").style.display="none";busy=false;upd()};
+{let sv="";try{sv=localStorage.getItem("dnama")||""}catch(e){}if(sv){$("ni").value=sv}$("nm").style.display="flex";busy=true}
+// loop
+let last=performance.now(),wt=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;let moving=false;
+if(!busy){let fw=-jy,rt=jx;if(keys.w||keys.arrowup)fw+=1;if(keys.s||keys.arrowdown)fw-=1;if(keys.d||keys.arrowright)rt+=1;if(keys.a||keys.arrowleft)rt-=1;if(keys.q)yaw+=dt*2;if(keys.e)yaw-=dt*2;
+const l=Math.hypot(fw,rt);if(l>1){fw/=l;rt/=l}
+const dx=-Math.sin(yaw)*fw+Math.cos(yaw)*rt,dz=-Math.cos(yaw)*fw-Math.sin(yaw)*rt;
+if(l>.05){moving=true;pl.position.x=Math.max(-280,Math.min(320,pl.position.x+dx*10*spd*(spT>0?1.5:1)*dt));pl.position.z=Math.max(-345,Math.min(190,pl.position.z+dz*10*spd*(spT>0?1.5:1)*dt));col();
+const ta=Math.atan2(dx,dz);let d=((ta-pl.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;pl.rotation.y+=d*Math.min(1,dt*12)}
+for(const o of orbs){if(o.done||o.hid)continue;const d=Math.hypot(o.x-pl.position.x,o.z-pl.position.z);if(d>5)o.cool=false;else if(d<(o.boss?3.6:2.2)&&!o.cool&&pl.position.y<1){open(o);break}}
+for(const sh of shops){const d=Math.hypot(sh.x-pl.position.x,sh.z-pl.position.z);if(d>6)sh.cool=false;else if(d<2.6&&!sh.cool&&pl.position.y<1){sh.cool=true;openShop();break}}
+if((keys[" "]||jmp)&&pl.position.y<=0)vyp=11;jmp=false;vyp-=32*dt;pl.position.y=Math.max(0,pl.position.y+vyp*dt);if(pl.position.y===0)vyp=0;
+for(const s of sls){if(s.hp<=0){s.rt-=dt;if(s.rt<=0){s.hp=2;s.g.position.set(s.x0,0,s.z0);s.g.visible=true}continue}
+const dx=pl.position.x-s.g.position.x,dz=pl.position.z-s.g.position.z,d=Math.hypot(dx,dz)||1;
+if(d<16){s.g.position.x+=dx/d*4.2*dt;s.g.position.z+=dz/d*4.2*dt;s.g.rotation.y=Math.atan2(dx,dz)}else{s.a+=dt*.5;s.g.position.x+=Math.sin(s.a)*1.2*dt;s.g.position.z+=Math.cos(s.a)*1.2*dt}
+s.g.position.y=Math.abs(Math.sin(t/200+s.x0))*.5;s.cd-=dt;if(d<1.8&&pl.position.y<1.2&&s.cd<=0){hurt(1);s.cd=1.2}}}
+wt+=moving?dt*10:0;const sw=moving?Math.sin(wt)*.9:0;const ap=atk>0?Math.sin((1-atk/aT)*Math.PI):0,PP=ak==="p"&&atk>0,KK=ak==="k"&&atk>0;lL.rotation.x=KK&&sdx<0?-1.6*ap:sw;lR.rotation.x=KK&&(sdx>0||sk)?-1.6*ap:-sw;aL.rotation.x=PP&&(sdx<0||sk)?-1.6*ap:-sw;aR.rotation.x=PP&&(sdx>0||sk)?-1.6*ap:sw;if(atk>0)atk-=dt;if(fxT>0){fxT-=dt;const u=Math.max(0,fxT/.45);fxM.scale.setScalar(1+(1-u)*7);fxM.material.opacity=u*.8}else fxM.material.opacity=0;
+if(moving||pl.position.y>0)dn=null;if(dn&&!busy)dance(t,dt);else{tor.rotation.set(0,0,0);aL.rotation.z=aR.rotation.z=0;hd.rotation.x=0;bdy.position.set(0,0,0);bdy.rotation.set(0,(sk&&ak==="k"||spn&&ak==="w")&&atk>0?(1-atk/aT)*6.28:0,0);if(ak==="w"&&atk>0)wpose(1-atk/aT,dt)}
+for(const o of orbs){if(o.done)continue;o.o.rotation.y=Math.atan2(pl.position.x-o.x,pl.position.z-o.z);o.m.position.y=5+Math.sin(t/300+o.x)*.25}
+if(cuOpen){const w=el.clientWidth,h=el.clientHeight;C.setViewOffset(w,h,0,h*.22,w,h);let d=((yaw-pl.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;pl.rotation.y+=d*Math.min(1,dt*8)}else C.clearViewOffset();const cp=cuOpen?.1:.5,dist=cuOpen?9.5:10*zm,ly=cuOpen?2.1:3;C.position.set(pl.position.x+Math.sin(yaw)*Math.cos(cp)*dist,Math.sin(cp)*dist+(cuOpen?1.8:1.5),pl.position.z+Math.cos(yaw)*Math.cos(cp)*dist);C.lookAt(pl.position.x,ly,pl.position.z);
+{let ni=0,nd=1e9;V.forEach((v,i)=>{const d=Math.hypot(v.x-pl.position.x,v.z-pl.position.z);if(d<nd){nd=d;ni=i}});
+bn(ni,nd);if(nd<45)$("zone").textContent=TN[ni]+" · "+Z[ni].n+" · "+orbs.filter(o=>!o.done&&o.zi===ni).length+" lagi";
+else{let ti=-1,td=1e9;V.forEach((v,i)=>{if(!orbs.some(o=>!o.done&&o.zi===i))return;const d=Math.hypot(v.x-pl.position.x,v.z-pl.position.z);if(d<td){td=d;ti=i}});$("zone").textContent=ti<0?"Jalan raya":"🧭 "+TN[ti]+" "+Z[ti].n+" · "+Math.round(td)+" m"}}
+if((fr++&7)===0)drawMap();dl.shadow.bias=-.0005;env(t,dt);R.render(S,C);requestAnimationFrame(loop)}
+pl.position.set(0,0,8);load();holdW();upd();updHp();S.traverse(o=>{if(o.isMesh&&o.material.type==="MeshStandardMaterial"){o.castShadow=true;o.receiveShadow=true}});requestAnimationFrame(loop);
+</script>
+</body>
+</html>
